@@ -7,7 +7,7 @@ title: Privacy Policy – One Trip
 
 # Privacy Policy
 
-_Last updated: 2 November 2026_
+_Last updated: 6 November 2026: Aisle Run best shopping value_
 
 This policy explains how **One Trip** ("the game"), by Oasis Forge, handles your information, on Android and iOS.
 
@@ -29,6 +29,9 @@ server of ours. What the game remembers stays on your device, and nothing else l
 - Your fastest clean run of each trip, as a ghost to race: where you walked and how far the tower leaned.
 - Your Daily Trip results and how many days in a row you've played it, the streak's milestones it has paid, a saved
   leftovers day and the missed days it forgave (these also fill the Daily album), and your best in Tower mode: the biggest load and the most items you got home in one go.
+- Your Side Trip results: Present Run stars and whether you got home on each trip. They stay saved for next December.
+- Your best Aisle Run shopping value banked at the till. No Aisle Run seed, inputs, time or shelf choices are saved between sessions.
+- Each House Rules week you opened: its Monday date, the trip and rule picked, and whether you earned its stamp. These stay on your device. No House Rules time, ghost or packing order is saved.
 - Your coins, your lives and when your next life comes back, the carriers, gear and treats you've bought, and who
   carries for you and with what.
 - The looks you own (bought or won as prizes: bags, doormats and cars) and the ones you wear.
