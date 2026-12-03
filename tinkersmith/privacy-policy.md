@@ -7,7 +7,7 @@ title: Privacy Policy – Tinkersmith
 
 # Privacy Policy
 
-_Last updated: 29 November 2026: free with ads, and Remove ads_
+_Last updated: 3 December 2026: the repair shop_
 
 This policy explains how **Tinkersmith: Machine Repair** ("the game"), by Oasis Forge, handles your information on
 Android.
@@ -25,6 +25,8 @@ accounts, no analytics of ours, and no game server: what the game remembers stay
 - Your progress: the machines you've repaired, your best stars on each, the job you were last working on and how far
   you got, and the hints you've opened.
 - Your Daily Job results and how many days in a row you've played it, and your best endless shift.
+- Your repair shop: its money, reputation and day number, your best day's takings, and the spare parts on its shelf. The
+  money is part of the game and can't be bought or cashed in.
 - Whether you've bought **Remove ads**, and the store's purchase reference for it, so it's never granted twice.
 - Your settings: sound on or off, music and effects volume, vibration on or off, reduced motion, picture detail and text
   size.
