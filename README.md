@@ -38,6 +38,9 @@ where it changes with the app's features (and some apps test it). This repo has 
 | Tinkersmith | `Tinkersmith-Machine-Repair/Docs/privacy-policy.md` (capital D) | https://oasis-forge.github.io/tinkersmith/privacy-policy |
 | Rooftop Empire | `Rooftop-Empire/Docs/privacy-policy.md` (cloned as `Rooftop Empire`) | https://oasis-forge.github.io/rooftop-empire/privacy-policy |
 
+Rooftop Empire's terms of service, `rooftop-empire/terms.md`, are written here, with no copy in the app's repo. Live at
+https://oasis-forge.github.io/rooftop-empire/terms
+
 **To publish a change:** merge it in the app's repo, then, with the app repos cloned next to this one and each on an
 up-to-date `main` (the script copies whatever is checked out), run
 
