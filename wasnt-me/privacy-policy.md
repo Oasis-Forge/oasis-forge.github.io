@@ -10,7 +10,7 @@ title: Privacy Policy – Wasn't Me
 **Other languages:** [Español](es/privacy-policy) · [Português (Brasil)](pt-BR/privacy-policy) · [Deutsch](de/privacy-policy) · [Français](fr/privacy-policy) · [日本語](ja/privacy-policy) · [한국어](ko/privacy-policy) · [Italiano](it/privacy-policy) · [Türkçe](tr/privacy-policy) · [Bahasa Indonesia](id/privacy-policy) · [Русский](ru/privacy-policy) · [العربية](ar/privacy-policy) · [繁體中文](zh-Hant/privacy-policy) · [Polski](pl/privacy-policy) · [Tiếng Việt](vi/privacy-policy) · [ไทย](th/privacy-policy)
 <!-- languages:end -->
 
-_Last updated: 4 November 2026_
+_Last updated: 10 December 2026_
 
 This policy explains how **Wasn't Me** ("the game"), by Oasis Forge, handles your information, on Android and iOS.
 
@@ -27,7 +27,7 @@ your cat's look and a friend code to Unity, the company that runs the board, in 
 
 ## Information stored on your device
 
-- The names you give your pets, your cat's coat, and your settings: sound on or off, reminders on or off, calm effects on or off, whether you've finished the first-round tips and the power-up tips, and which one-time hints you've seen.
+- The names you give your pets, your cat's coat, and your settings: the language you picked (if you did), sound on or off, reminders on or off, calm effects on or off, whether you've finished the first-round tips and the power-up tips, and which one-time hints you've seen.
 - Your best score and stars for each room, and on each room's hard version, the room you picked last, whether you play hard versions, and the moves you've learned.
 - Your coins, your lives and when your next life comes back, whether a round was left paused at a risky moment (so closing the game then costs the life quitting would, with that round's damage if it was a Daily Crime), the characters, gear and treats you've bought (and the rounds left on your gear), and your own pet's look if you've made one (a cat or which dog breed, its colours, and a cat's pattern and build), and who you play as and what they wear, the hideout's upgrades you've built, and whether you've opened the hideout, and the one store item you've pinned to save for, if any. For each of your pets: how close you are (its bond), the day you last fed it a treat, and whether you've found its favourite treat.
 - Purchases made with real money: their order numbers (so a purchase is never given twice), and whether ads are removed.
