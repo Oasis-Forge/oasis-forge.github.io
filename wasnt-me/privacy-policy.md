@@ -6,6 +6,10 @@ title: Privacy Policy – Wasn't Me
 
 # Privacy Policy
 
+<!-- languages:start -->
+**Other languages:** [Español](es/privacy-policy) · [Português (Brasil)](pt-BR/privacy-policy) · [Deutsch](de/privacy-policy) · [Français](fr/privacy-policy) · [日本語](ja/privacy-policy) · [한국어](ko/privacy-policy) · [Italiano](it/privacy-policy) · [Türkçe](tr/privacy-policy) · [Bahasa Indonesia](id/privacy-policy) · [Русский](ru/privacy-policy) · [العربية](ar/privacy-policy) · [繁體中文](zh-Hant/privacy-policy) · [Polski](pl/privacy-policy) · [Tiếng Việt](vi/privacy-policy) · [ไทย](th/privacy-policy)
+<!-- languages:end -->
+
 _Last updated: 4 November 2026_
 
 This policy explains how **Wasn't Me** ("the game"), by Oasis Forge, handles your information, on Android and iOS.
