@@ -23,6 +23,7 @@ where it changes with the app's features (and some apps test it). This repo has 
 | Wasfati | `wasfati/docs/privacy-policy.html` | https://oasis-forge.github.io/wasfati/privacy-policy |
 | QR Scanner + Generator | `qr-scanner-generator/docs/privacy-policy/index.html` | https://oasis-forge.github.io/qr-scanner-generator/privacy-policy/ |
 | Wasn't Me | `wasnt-me/docs/privacy-policy.md` | https://oasis-forge.github.io/wasnt-me/privacy-policy |
+| Wasn't Me, in 15 languages (es, pt-BR, de, fr, ja, ko, it, tr, id, ru, ar, zh-Hant, pl, vi, th) | `wasnt-me/docs/privacy/<lang>.html` and `docs/support/<lang>/index.html`, built by that repo's `tools/policies/build` | https://oasis-forge.github.io/wasnt-me/`<lang>`/privacy-policy and https://oasis-forge.github.io/wasnt-me/`<lang>`/ |
 | Memeback | `memecho/docs/privacy-policy.md` (repo `Oasis-Forge/memeback`, cloned as `memecho`) | https://oasis-forge.github.io/memeback/privacy-policy |
 | Sundown | `sundown/docs/store/privacy-policy.md` | https://oasis-forge.github.io/sundown/privacy-policy |
 | One Trip | `one-trip/docs/privacy-policy.md` | https://oasis-forge.github.io/one-trip/privacy-policy |

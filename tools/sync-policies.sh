@@ -64,4 +64,28 @@ while IFS='|' read -r repo source served; do
   fi
 done <<< "$policies"
 
+# Wasn't Me's translations (15 languages): a policy page and a support page each, built in that app's repo
+# (tools/policies/build). docs/privacy/<lang>.html is served at wasnt-me/<lang>/privacy-policy.html (the address
+# without .html), docs/support/<lang>/index.html at wasnt-me/<lang>/.
+wm="$apps/wasnt-me"
+for lang in es pt-BR de fr ja ko it tr id ru ar zh-Hant pl vi th; do
+  for pair in "docs/privacy/$lang.html|wasnt-me/$lang/privacy-policy.html" "docs/support/$lang/index.html|wasnt-me/$lang/index.html"; do
+    from="$wm/${pair%%|*}"
+    served=${pair##*|}
+    to="$site/$served"
+    if [ ! -f "$from" ]; then
+      echo "skipped  wasnt-me: no $from"
+    elif cmp -s "$from" "$to"; then
+      echo "same     $served"
+    elif [ "$check" -eq 1 ]; then
+      echo "differs  $served (from wasnt-me/${pair%%|*})"
+      differ=1
+    else
+      mkdir -p "$(dirname "$to")"
+      cp "$from" "$to"
+      echo "copied   $served"
+    fi
+  done
+done
+
 exit "$differ"
