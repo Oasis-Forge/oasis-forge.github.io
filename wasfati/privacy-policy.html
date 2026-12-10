@@ -23,7 +23,7 @@
 
 <section id="en" dir="ltr">
   <h1>Privacy Policy — “Wasfati”</h1>
-  <p class="meta">Developer: Oasis Forge · Effective date: 23 November 2026 · Contact:
+  <p class="meta">Developer: Oasis Forge · Effective date: 10 December 2026 · Contact:
     <a href="mailto:oasisforge.support@gmail.com">oasisforge.support@gmail.com</a></p>
 
   <p>Oasis Forge respects your privacy. This policy explains what data the “Wasfati” app
@@ -55,6 +55,9 @@
     may include your recipes and settings — not their photos — in your device backup, which
     Google stores and which you control from your device settings. We cannot access that
     backup.</p>
+  <p><strong>iPhone and iPad backup:</strong> if iCloud Backup is turned on, or you back up your
+    iPhone to a computer, Apple's backup may include your recipes, their photos and your settings.
+    You control it from your iPhone's settings or your computer. We cannot access that backup.</p>
 
   <h2>2. Importing a recipe from a link</h2>
   <p>When you paste or share a recipe link, your phone downloads that page and its photo
@@ -121,19 +124,26 @@
     keeps, under the install ID, a count of this month's imports and one of this month's
     translations: two numbers, never anything you sent. Each count deletes itself about 40
     days later, and the app shows it to you.</p>
-  <p>If you're a Premium subscriber, each AI import also carries that subscription's Google
-    Play purchase token — never a translation, which stays on the free 10 either way (section
-    9) — so our server can ask Google Play whether it's still active, and raise that import to
-    Premium's 100 a month. The server keeps only a one-way hash of that token, together with
-    Google Play's answer, for up to an hour, and the month's import count under that hash for
-    up to 40 days; it never keeps the token itself.</p>
-  <p>With each AI import or translation, the app also asks Google Play for an integrity
+  <p>If you're a Premium subscriber, each AI import also carries proof of that subscription — never
+    a translation, which stays on the free 10 either way (section 9). On Android it is the
+    subscription's Google Play purchase token; on iPhone and iPad it is the subscription's App Store
+    transaction ID. Our server uses it to ask Google Play or Apple whether the subscription is still
+    active, and raises that import to Premium's 100 a month. The server keeps only a one-way hash of
+    it, together with the store's answer, for up to an hour, and the month's import count under that
+    hash for up to 40 days; it never keeps the token or the transaction ID itself.</p>
+  <p>On Android, with each AI import or translation, the app also asks Google Play for an integrity
     token, so our server can check the request comes from the real Wasfati app on a real
     phone. To make the token, Google Play checks the app and the device, sending Google the
     app's details, its Play licence status and the device's own attestation, as it does for
     any app that uses Google's Play Integrity. Our server receives only the token and
     Google's answer for that one request, and keeps nothing from them except a daily count
     of how many requests passed or failed the check.</p>
+  <p>On iPhone and iPad, the same check uses Apple's <strong>App Attest</strong>. The app makes a
+    key inside your device, and Apple confirms that the key belongs to the real Wasfati app on a
+    real Apple device. Our server receives that confirmation and a signature with each AI import or
+    translation. It keeps only the public half of the key and a counter of its uses, for up to 400
+    days after the last use, never next to your install ID, and a daily count of how many requests
+    passed or failed the check.</p>
   <p>Each AI import also tells our server which kind of place it came from, as one word —
     TikTok, Instagram, YouTube, Facebook, a website, something else, or nothing (photos or
     typed text) — never the link or the account. The server uses it only for daily totals of
@@ -156,7 +166,8 @@
 
   <h2>4. Photos</h2>
   <p>Photos you add come from your camera or gallery through your phone's own picker, so the
-    app never browses your photo library, and it needs no camera permission. They are kept in
+    app never browses your photo library. On Android it needs no camera permission; on iPhone and
+    iPad, iOS asks you the first time you take a photo in the app. They are kept in
     the app's private storage and leave your device only if you send them somewhere yourself,
     such as a photo you import with AI (section 3).</p>
 
@@ -166,6 +177,7 @@
     still ring while the app is open. Messages from us are a separate matter (section 11).</p>
 
   <h2>6. Permissions</h2>
+  <p><strong>On Android:</strong></p>
   <ul>
     <li><strong>Internet:</strong> to download the recipe pages you choose to import (section
       2), and to reach our import server when AI import is needed (section 3).</li>
@@ -187,6 +199,16 @@
       (section 9).</li>
     <li><strong>Install referrer (Google Play):</strong> lets Firebase learn that an install
       followed one of our Google ads (section 10).</li>
+  </ul>
+  <p><strong>On iPhone and iPad</strong>, iOS asks you for:</p>
+  <ul>
+    <li><strong>Notifications:</strong> to alert you when a cook timer ends (as a time-sensitive
+      alert), to remind you before a Premium trial charges (section 9), and to send you our own
+      tips and news if you allow them (section 11).</li>
+    <li><strong>Camera:</strong> only when you choose to take a photo, of a recipe to import or a
+      dish to save. Photos you pick come through Apple's own photo picker, so the app sees only
+      the ones you choose.</li>
+    <li><strong>Tracking:</strong> Apple's prompt before the first ad (section 8).</li>
   </ul>
 
   <h2>7. Backups and exports</h2>
@@ -233,7 +255,8 @@
     kept on your phone, and the ad software sends it with each ad request so Google follows
     it.</p>
   <p><strong>Measuring our TikTok ads.</strong> We advertise Wasfati on TikTok. To learn which
-    of those ads lead people to install the app, save a first recipe or buy, the app includes
+    of those ads lead people to install the app, save a first recipe or buy, the Android app
+    includes
     <strong>TikTok's App Events SDK</strong>, run by TikTok. TikTok receives: that the app was
     installed and opened; your phone's advertising ID and basic device information the SDK
     reads (such as the model, Android version, IP address and how the app was installed); that
@@ -247,32 +270,35 @@
     advertising ID in your phone's settings. The “Share usage statistics” switch (section 10)
     covers our own statistics and crash reports, not this. TikTok handles the data under its
     own policy: <a href="https://www.tiktok.com/legal/privacy-policy">TikTok Privacy
-    Policy</a>.</p>
+    Policy</a>. The iPhone and iPad app doesn't
+    include TikTok's SDK and sends TikTok nothing.</p>
 
   <h2>9. Purchases</h2>
-  <p><strong>Pro</strong> (a one-time purchase that removes ads) and <strong>Premium</strong>
-    (a subscription that removes ads and gives you 100 AI imports a month) are bought through
-    <strong>Google Play</strong>. Google Play takes the payment: we never see your card, your
-    name or your email. Each time the app starts, it asks Google Play which of them your Google
-    account owns, so a refund, a subscription that ended or a purchase shared with your family
-    shows up by itself; it keeps nothing else about your purchases. Premium renews until you
-    cancel it in Google Play (Settings → Ads and subscription → Manage or cancel). Google Play
-    handles payments under Google's own privacy policy.</p>
-  <p>Premium's yearly plan can start with a free trial, when Google Play offers you one. Two
+  <p><strong>Pro</strong> (a one-time purchase that removes ads) and <strong>Premium</strong> (a
+    subscription that removes ads and gives you 100 AI imports a month) are bought through the store
+    you got the app from: <strong>Google Play</strong> on Android, or Apple's <strong>App
+    Store</strong> on iPhone and iPad. The store takes the payment: we never see your card, your
+    name or your email. The app asks the store which of them your account there owns, so a refund, a
+    subscription that ended or, on Google Play, a purchase shared with your family shows up by
+    itself; it keeps nothing else about your purchases. Premium renews until you cancel it in that
+    store (Settings → Ads and subscription → Manage or cancel). Google Play and Apple each handle
+    payments under their own privacy policy.</p>
+  <p>Premium's yearly plan can start with a free trial, when the store offers you one. Two
     days before the trial ends, the app shows a notification with the date and the price, so
     you can cancel before you're charged. The reminder is scheduled on your device and nothing
     is sent anywhere; if you cancel the trial, the app removes it.</p>
   <p>Whether you own Pro or Premium, and the steps of a purchase (which plan you opened, started
     and how it ended), are among the few facts the usage statistics record (section 10); the
-    rest of your purchases stay with Google Play.</p>
+    rest of your purchases stay with the store.</p>
 
   <h2>10. Usage statistics and crash reports</h2>
   <p>To see where the app can be improved and to fix crashes, Wasfati uses <strong>Google
     Firebase</strong> (Analytics and Crashlytics). As everywhere in the app, there is no account
     and no sign-in: Firebase knows an install only by a random app-instance ID of its
     own.</p>
-  <p><strong>What it collects:</strong> that app-instance ID; your device's advertising ID; the
-    device model, Android version and language; a rough location worked out from your IP
+  <p><strong>What it collects:</strong> that app-instance ID; your device's advertising ID (on
+    iPhone and iPad, only if you allow tracking); the device model, Android or iOS version and
+    language; a rough location worked out from your IP
     address (a country or city, never GPS); which key steps happen in the app — an import
     saved, cook mode started, the walkthrough finished, a backup saved, a grocery list or a
     plan entry added, a recipe shared, a built-in recipe saved, the way you came into the
@@ -280,7 +306,7 @@
     your answer to the notification question (allowed, refused or not now), the built-in example
     import (opened or saved), what you do on the first-visit sheet of the built-in recipes
     (go on to import, or close it),
-    and when the app asks Google Play for its rating prompt — as fixed words, such as the kind of import and the platform its link
+    and when the app asks the store for its rating prompt — as fixed words, such as the kind of import and the platform its link
     came from (TikTok, Instagram, YouTube, Facebook or a website), and, for an AI import that
     was saved or failed, whether it had the video's transcript or a video link and roughly how
     long its caption was (none, short or long — the words themselves are never sent); the
@@ -295,7 +321,7 @@
     detail; the app's language, digits
     style, look and plan (free, Pro or Premium); roughly how many imports you have saved, in
     four ranges only (none, one, two to four, five or more); Firebase's own automatic events (first open,
-    session start, app update and Google Play purchases); and, when the app crashes or hits an
+    session start, app update and store purchases); and, when the app crashes or hits an
     error, a crash report with the error's type and where in the code it happened.</p>
   <p><strong>What it never gets:</strong> your recipes, photos, captions, searches,
     any link other than a failed import's, cookbook or tag names, grocery items, meal plan, or anything you type, and no error message
@@ -324,11 +350,11 @@
     message-delivery service: tips for using the app, new features, seasonal recipes (for
     Ramadan, for example) and our own Pro and Premium offers. We write and send each message by
     hand from the Firebase console. We never send another company's ad, and a message never
-    says anything about your own recipes, plans or lists. Any price in an offer is the one
-    Google Play shows.</p>
+    says anything about your own recipes, plans or lists. Any price in an offer is the one your app store shows.</p>
   <p><strong>What is held, and by whom:</strong> to deliver a message, Google gives your install
     a random registration token and holds it to find your phone. The token stays between your
-    phone and Google: it never passes through our import server, and we never see it. Nothing
+    phone and Google: it never passes through our import server, and we never see it.
+    On iPhone and iPad, Google passes each message to Apple's push service, which delivers it. Nothing
     you keep in Wasfati goes with it. To choose who gets which message we use only what the
     usage statistics already hold (section 10) — the app's language, and fixed steps such as
     whether you have saved an import — and only for installs whose statistics are on. Each
@@ -339,7 +365,9 @@
     you can close. A refusal at Android's own prompt is final; the app never asks again. You
     can stop the messages at any time: Settings → About → “Notifications” opens Android's
     notification settings for the app, where you can switch off “Tips and news” alone (cook
-    timers and the trial reminder keep working) or all notifications. A message that arrives
+    timers and the trial reminder keep working) or all notifications. On iPhone and iPad, iOS asks
+    once whether Wasfati may send notifications, and you can change your answer in your iPhone's
+    Settings → Notifications → Wasfati. There it covers cook timers and the trial reminder too. A message that arrives
     while the app is open shows nothing. Builds made for development never register.</p>
   <p>Google handles the token under its own privacy policy and the Firebase terms:
     <a href="https://firebase.google.com/support/privacy">Privacy and security in
@@ -351,10 +379,10 @@
     seasonal recipes (for Ramadan, for example) and our own Pro and Premium offers. As with
     messages in section 11, we write and schedule each one by hand in the Firebase console. We
     never show another company's ad, and a message never says anything about your own
-    recipes, plans or lists. Any price in an offer is the one Google Play shows. A message
+    recipes, plans or lists. Any price in an offer is the one your app store shows. A message
     appears as a card or a banner, and never over cook mode, the recipe editor, an import, the
     plans or purchase screens, or the first time you open the app. Its button can open a screen
-    of the app, and never sends you to a web page (apart from Google Play, to update the
+    of the app, and never sends you to a web page (apart from your app store, to update the
     app).</p>
   <p><strong>What is fetched and reported:</strong> to find the messages meant for your
     install, Firebase asks Google's servers for them using Firebase's installation ID, a random
@@ -401,9 +429,10 @@
 
   <h2>16. Why we handle data</h2>
   <p>We handle the little data we do for five reasons: because you ask for it (an AI import or
-    translation you start); to provide what you bought (your Google Play purchases); with your
+    translation you start); to provide what you bought (your Google Play or App
+    Store purchases); with your
     consent, where the law asks for it (ads, section 8, usage statistics, section 10,
-    messages from us, section 11, which Android asks you to allow, and messages inside the
+    messages from us, section 11, which your phone asks you to allow, and messages inside the
     app, section 12, which follow the statistics switch); to improve the app and
     fix crashes (usage statistics and crash reports, section 10), which you can turn off at
     any time; and to tell you about tips, features and offers if you allow it (sections 11 and
@@ -417,8 +446,8 @@
     file you saved stays where you saved it).</p>
 
   <h2>18. Transfers to other countries</h2>
-  <p>Our import server (on Cloudflare) and Google (Gemini, AdMob, Firebase and Google Play)
-    may process data outside your country, under their own data-protection terms.</p>
+  <p>Our import server (on Cloudflare), Google (Gemini, AdMob, Firebase and Google Play) and Apple
+    (App Store, App Attest and push notifications) may process data outside your country, under their own data-protection terms.</p>
 
   <h2>19. Changes to this policy</h2>
   <p>We may update this policy as the app gains features. Any change appears on this page with
@@ -434,7 +463,7 @@
 
 <section id="ar" dir="rtl" lang="ar">
   <h1>سياسة الخصوصية — تطبيق «وصفاتي»</h1>
-  <p class="meta">المطوّر: Oasis Forge · تاريخ السريان: ٢٣ نوفمبر ٢٠٢٦ · للتواصل:
+  <p class="meta">المطوّر: Oasis Forge · تاريخ السريان: ١٠ ديسمبر ٢٠٢٦ · للتواصل:
     <a href="mailto:oasisforge.support@gmail.com">oasisforge.support@gmail.com</a></p>
 
   <p>تحترم Oasis Forge خصوصيتك. توضّح هذه السياسة البيانات التي يتعامل معها تطبيق «وصفاتي»
@@ -461,6 +490,9 @@
   <p><strong>النسخ الاحتياطي في أندرويد:</strong> إن كان النسخ الاحتياطي مفعّلاً لحساب Google
     على جهازك، فقد يُضمِّن أندرويد وصفاتك وإعداداتك — دون صورها — في النسخة الاحتياطية للجهاز،
     التي تحفظها Google وتتحكم بها أنت من إعدادات جهازك. لا يمكننا الوصول إلى هذه النسخة.</p>
+  <p><strong>النسخ الاحتياطي في آيفون وآيباد:</strong> إن كان النسخ الاحتياطي على iCloud مفعّلاً، أو
+    كنت تنسخ هاتفك احتياطياً على حاسوب، فقد تتضمن نسخة Apple الاحتياطية وصفاتك وصورها وإعداداتك.
+    وأنت تتحكم بها من إعدادات آيفون أو من حاسوبك. ولا يمكننا الوصول إلى تلك النسخة.</p>
 
   <h2>٢. استيراد وصفة من رابط</h2>
   <p>عند لصق رابط وصفة أو مشاركته مع التطبيق، ينزّل هاتفك تلك الصفحة وصورتها
@@ -517,18 +549,24 @@
   <p>وليبقى كل تثبيت ضمن الحدّ المجاني — ١٠ استيرادات ذكية و١٠ ترجمات في الشهر — يحتفظ الخادم،
     تحت معرّف التثبيت، بعدد استيرادات هذا الشهر وعدد ترجماته: رقمان فقط، لا شيء مما أرسلتَه.
     ويُحذف كل عدد من تلقاء نفسه بعد نحو ٤٠ يوماً، ويعرضه التطبيق لك.</p>
-  <p>وإذا كنتَ مشتركاً في بريميوم، يحمل كل استيراد ذكي أيضاً رمز شراء ذلك الاشتراك من
-    Google Play — لا الترجمة أبداً، فتبقى ضمن الحدّ المجاني، ١٠ في الشهر، أياً كان الاشتراك
-    (البند ٩) — ليسأل خادمنا Google Play هل الاشتراك ما زال فعّالاً، فيرفع ذلك الاستيراد إلى
-    حدّ بريميوم، ١٠٠ في الشهر. ولا يحتفظ الخادم من ذلك الرمز إلا بقيمة تجزئة أحادية الاتجاه له،
-    مع جواب Google Play، لمدة تصل إلى ساعة، وعدد استيرادات ذلك الشهر تحت تلك القيمة لمدة تصل
-    إلى ٤٠ يوماً؛ ولا يحتفظ بالرمز نفسه أبداً.</p>
-  <p>مع كل استيراد ذكي أو ترجمة، يطلب التطبيق أيضًا من Google Play رمز تحقّق، ليتأكّد خادمنا
+  <p>وإذا كنتَ مشتركاً في بريميوم، يحمل كل استيراد ذكي أيضاً ما يثبت ذلك الاشتراك — لا الترجمة
+    أبداً، فتبقى ضمن الحدّ المجاني، ١٠ في الشهر، أياً كان الاشتراك (البند ٩). وهو في أندرويد رمز
+    شراء الاشتراك من Google Play، وفي آيفون وآيباد رقم معاملة الاشتراك في App Store. به يسأل خادمنا
+    Google Play أو Apple هل الاشتراك ما زال فعّالاً، فيرفع ذلك الاستيراد إلى حدّ بريميوم، ١٠٠ في
+    الشهر. ولا يحتفظ الخادم منه إلا بقيمة تجزئة أحادية الاتجاه، مع جواب المتجر، لمدة تصل إلى ساعة،
+    وعدد استيرادات ذلك الشهر تحت تلك القيمة لمدة تصل إلى ٤٠ يوماً؛ ولا يحتفظ بالرمز ولا برقم
+    المعاملة أبداً.</p>
+  <p>في أندرويد، ومع كل استيراد ذكي أو ترجمة، يطلب التطبيق أيضًا من Google Play رمز تحقّق، ليتأكّد خادمنا
     من أن الطلب صادر عن تطبيق وصفاتي الأصلي على هاتف حقيقي. ولإنشاء هذا الرمز يفحص Google
     Play التطبيق والجهاز، فيرسل إلى Google بيانات التطبيق وحالة ترخيصه في Play وشهادة الجهاز
     نفسه، كما يفعل مع أي تطبيق يستخدم خدمة Play Integrity من Google. ولا يتلقّى خادمنا إلا
     الرمز وجواب Google عن ذلك الطلب وحده، ولا يحتفظ منهما بشيء سوى عدد يومي للطلبات التي
     نجحت في الفحص أو أخفقت فيه.</p>
+  <p>وعلى آيفون وآيباد يجري الفحص نفسه بخدمة <strong>App Attest</strong> من Apple. يُنشئ التطبيق
+    مفتاحاً داخل جهازك، وتؤكد Apple أن هذا المفتاح يعود إلى تطبيق وصفاتي الأصلي على جهاز Apple
+    حقيقي. ويتلقّى خادمنا هذا التأكيد وتوقيعاً مع كل استيراد ذكي أو ترجمة. ولا يحتفظ إلا بالنصف
+    العلني من المفتاح وعدّاد لمرات استخدامه، لمدة تصل إلى ٤٠٠ يوم بعد آخر استخدام، ولا يضعهما أبداً
+    بجانب معرّف التثبيت، وبعدد يومي للطلبات التي نجحت في الفحص أو أخفقت فيه.</p>
   <p>ويخبر كل استيراد ذكي خادمنا أيضاً بنوع المكان الذي جاء منه، بكلمة واحدة — TikTok أو
     Instagram أو YouTube أو Facebook أو موقع ويب أو غير ذلك أو لا شيء (صور أو نص مكتوب) — لا
     الرابط ولا الحساب أبداً. ولا يستخدمها الخادم إلا لمجاميع يومية لعدد الاستيرادات من كل منصة
@@ -548,7 +586,8 @@
 
   <h2>٤. الصور</h2>
   <p>تأتي الصور التي تضيفها من الكاميرا أو المعرض عبر منتقي الصور في هاتفك، فالتطبيق لا يتصفّح
-    مكتبة صورك ولا يحتاج إذن الكاميرا. تُحفظ الصور في مساحة التطبيق الخاصة، ولا تغادر جهازك إلا
+    مكتبة صورك أبداً. وفي أندرويد لا يحتاج إلى إذن الكاميرا؛ أما في آيفون وآيباد فيسألك iOS أول
+    مرة تلتقط فيها صورة داخل التطبيق. تُحفظ الصور في مساحة التطبيق الخاصة، ولا تغادر جهازك إلا
     إذا أرسلتها أنت، كصورة تستوردها بالذكاء الاصطناعي (البند ٣).</p>
 
   <h2>٥. مؤقتات الطبخ والإشعارات</h2>
@@ -557,6 +596,7 @@
     آخر (البند ١١).</p>
 
   <h2>٦. الأذونات</h2>
+  <p><strong>في أندرويد:</strong></p>
   <ul>
     <li><strong>الإنترنت:</strong> لتنزيل صفحات الوصفات التي تختار استيرادها (البند ٢)،
       وللوصول إلى خادم الاستيراد حين يلزم الاستيراد بالذكاء الاصطناعي (البند ٣).</li>
@@ -578,6 +618,15 @@
       (البند ٩).</li>
     <li><strong>مرجع التثبيت (Google Play):</strong> ليعرف Firebase أن التثبيت جاء بعد إعلان
       من إعلاناتنا على Google (البند ١٠).</li>
+  </ul>
+  <p><strong>على آيفون وآيباد</strong>، يطلب منك iOS:</p>
+  <ul>
+    <li><strong>الإشعارات:</strong> لتنبيهك عند انتهاء مؤقت الطبخ (تنبيهاً عاجلاً)، ولتذكيرك قبل أن
+      تُحصَّل رسوم التجربة المجانية لبريميوم (البند ٩)، ولإرسال نصائحنا وأخبارنا إليك إن سمحتَ بها
+      (البند ١١).</li>
+    <li><strong>الكاميرا:</strong> فقط حين تختار التقاط صورة، لوصفة تستوردها أو طبق تحفظه. أما الصور
+      التي تختارها فتأتي عبر أداة اختيار الصور من Apple، فلا يرى التطبيق إلا ما تختاره.</li>
+    <li><strong>التتبّع:</strong> نافذة Apple قبل أول إعلان (البند ٨).</li>
   </ul>
 
   <h2>٧. النسخ الاحتياطي والتصدير</h2>
@@ -620,7 +669,7 @@
     توشك الإعلانات أن تبدأ، وترى تلك الخدمة عنوان IP الخاص بك. تُحفظ إجابتك على هاتفك، وترسلها
     برمجية الإعلانات مع كل طلب إعلان لتلتزم بها Google.</p>
   <p><strong>قياس إعلاناتنا على تيك توك.</strong> نعلن عن «وصفاتي» على تيك توك. ولنعرف أيّ هذه
-    الإعلانات تدفع الناس إلى تثبيت التطبيق أو حفظ أول وصفة أو الشراء، يتضمن التطبيق
+    الإعلانات تدفع الناس إلى تثبيت التطبيق أو حفظ أول وصفة أو الشراء، يتضمن تطبيق أندرويد
     <strong>حزمة App Events SDK من تيك توك</strong>، وتشغّلها تيك توك. تستلم تيك توك: أن
     التطبيق ثُبّت وفُتح؛ والمعرّف الإعلاني لهاتفك ومعلومات أساسية عن الجهاز تقرؤها الحزمة
     (كالطراز وإصدار أندرويد وعنوان IP وكيفية تثبيت التطبيق)؛ وأنك حفظت أول وصفة، دون أي تفاصيل
@@ -633,34 +682,35 @@
     إعادة ضبط معرّفك الإعلاني أو حذفه من إعدادات هاتفك. أما مفتاح «مشاركة إحصاءات الاستخدام»
     (القسم ١٠) فيشمل إحصاءاتنا وتقارير الأعطال الخاصة بنا، ولا يشمل هذا. وتتعامل تيك توك مع
     البيانات وفق سياستها: <a href="https://www.tiktok.com/legal/privacy-policy">سياسة الخصوصية
-    لدى تيك توك</a>.</p>
+    لدى تيك توك</a>. أما تطبيق آيفون وآيباد فلا يتضمن حزمة تيك توك ولا يرسل إليها شيئاً.</p>
 
   <h2>٩. عمليات الشراء</h2>
-  <p>يُشترى <strong>برو</strong> (شراء لمرة واحدة يزيل الإعلانات) و<strong>بريميوم</strong>
-    (اشتراك يزيل الإعلانات ويمنحك ١٠٠ استيراد ذكي شهرياً) عبر <strong>Google Play</strong>.
-    تتولى Google Play الدفع: لا نرى بطاقتك ولا اسمك ولا بريدك الإلكتروني أبداً. وفي كل مرة يبدأ
-    فيها التطبيق، يسأل Google Play أيّهما يملكه حسابك في Google، فيظهر من تلقاء نفسه استرداد
-    المبلغ أو انتهاء الاشتراك أو الشراء المشترك مع عائلتك؛ ولا يحتفظ بشيء آخر عن عمليات شرائك.
-    يتجدد بريميوم حتى تلغيه من Google Play (الإعدادات › الإعلانات والاشتراك › إدارة أو إلغاء).
-    وتتعامل Google Play مع المدفوعات وفق سياسة الخصوصية الخاصة بـGoogle.</p>
-  <p>يمكن أن تبدأ الخطة السنوية لبريميوم بتجربة مجانية، حين تعرضها عليك Google Play. وقبل
+  <p>يُشترى <strong>برو</strong> (شراء لمرة واحدة يزيل الإعلانات) و<strong>بريميوم</strong> (اشتراك
+    يزيل الإعلانات ويمنحك ١٠٠ استيراد ذكي شهرياً) عبر المتجر الذي حصلتَ منه على التطبيق:
+    <strong>Google Play</strong> في أندرويد، أو <strong>App Store</strong> من Apple في آيفون وآيباد.
+    يتولى المتجر الدفع: لا نرى بطاقتك ولا اسمك ولا بريدك الإلكتروني أبداً. ويسأل التطبيق المتجر
+    أيّهما يملكه حسابك فيه، فيظهر من تلقاء نفسه استرداد المبلغ أو انتهاء الاشتراك أو، في Google
+    Play، الشراء المشترك مع عائلتك؛ ولا يحتفظ بشيء آخر عن عمليات شرائك. يتجدد بريميوم حتى تلغيه من
+    ذلك المتجر (الإعدادات › الإعلانات والاشتراك › إدارة أو إلغاء). ويتعامل كل من Google Play وApple
+    مع المدفوعات وفق سياسة الخصوصية الخاصة به.</p>
+  <p>يمكن أن تبدأ الخطة السنوية لبريميوم بتجربة مجانية، حين يعرضها عليك المتجر. وقبل
     يومين من انتهاء التجربة يعرض التطبيق إشعاراً بالتاريخ والسعر، لتلغي قبل أن يُخصم منك
     شيء. يُجدول التذكير على جهازك ولا يُرسل شيء إلى أي جهة؛ وإن ألغيتَ التجربة أزاله التطبيق.</p>
   <p>كونك تملك برو أو بريميوم، وخطوات الشراء (أي خطة فتحتَ وبدأتَ وكيف انتهت)، من الحقائق
-    القليلة التي تسجّلها إحصاءات الاستخدام (البند ١٠)؛ أما باقي مشترياتك فتبقى عند Google Play.</p>
+    القليلة التي تسجّلها إحصاءات الاستخدام (البند ١٠)؛ أما باقي مشترياتك فتبقى عند المتجر.</p>
 
   <h2>١٠. إحصاءات الاستخدام وتقارير الأعطال</h2>
   <p>لنرى أين يمكن تحسين التطبيق ولنصلح الأعطال، يستخدم «وصفاتي» <strong>Google Firebase</strong>
     (Analytics وCrashlytics). وكما في كل التطبيق، لا حساب ولا تسجيل دخول: لا يعرف Firebase
     التثبيت إلا بمعرّف عشوائي خاص به لنسخة التطبيق.</p>
-  <p><strong>ما يجمعه:</strong> معرّف نسخة التطبيق هذا؛ والمعرّف الإعلاني لجهازك؛ وطراز الجهاز
-    وإصدار أندرويد واللغة؛ وموقعاً تقريبياً يُستنتج من عنوان IP (دولة أو مدينة، لا GPS أبداً)؛
+  <p><strong>ما يجمعه:</strong> معرّف نسخة التطبيق هذا؛ والمعرّف الإعلاني لجهازك (في آيفون
+    وآيباد، فقط إن سمحتَ بالتتبّع)؛ وطراز الجهاز وإصدار أندرويد أو iOS واللغة؛ وموقعاً تقريبياً يُستنتج من عنوان IP (دولة أو مدينة، لا GPS أبداً)؛
     والخطوات الرئيسية التي تحدث في التطبيق — استيراد محفوظ، أو بدء وضع الطبخ، أو إنهاء الجولة
     التعريفية، أو حفظ نسخة احتياطية، أو إضافة مشتريات أو بند في الخطة، أو مشاركة وصفة، أو حفظ
     وصفة مدمجة في التطبيق، أو الطريقة التي وصلت بها إلى شاشة الاستيراد، أو إشعار أو رسالة داخل
     التطبيق نقرت عليها (واسم الشاشة التي تفتحها فقط)، أو جوابك عن سؤال الإشعارات (سمحتَ أو
     رفضتَ أو «ليس الآن»)، أو فتح المثال المدمج في التطبيق وحفظه، أو ما تفعله في الشاشة الأولى
-    للوصفات المدمجة (المتابعة إلى الاستيراد أو إغلاقها)، أو طلب التطبيق من Google Play نافذة
+    للوصفات المدمجة (المتابعة إلى الاستيراد أو إغلاقها)، أو طلب التطبيق من المتجر نافذة
     التقييم — بكلمات ثابتة، مثل نوع
     الاستيراد والمنصة التي جاء منها رابطه (TikTok أو Instagram أو YouTube أو Facebook أو موقع)،
     وللاستيراد الذكي الذي حُفظ أو تعذّر: هل حمل التفريغ النصي للفيديو أو رابط الفيديو، وطول وصفه
@@ -674,7 +724,7 @@
     الشهري أو بريميوم السنوي، دون سعر أو رقم طلب أو أي بيانات حساب؛
     ولغة التطبيق وشكل الأرقام والطراز والخطة (مجانية أو برو أو بريميوم)؛ وتقريباً كم استيراداً
     حفظت، في أربع فئات فقط (لا شيء أو واحد أو من اثنين إلى أربعة أو خمسة فأكثر)؛ والأحداث التلقائية
-    الخاصة بـFirebase (أول فتح وبدء الجلسة وتحديث التطبيق وعمليات الشراء من Google Play)؛ وعند
+    الخاصة بـFirebase (أول فتح وبدء الجلسة وتحديث التطبيق وعمليات الشراء من المتجر)؛ وعند
     تعطّل التطبيق أو وقوع خطأ، تقريراً عن العطل فيه نوع الخطأ ومكانه في الشيفرة.</p>
   <p><strong>ما لا يصله أبداً:</strong> وصفاتك وصورك وأوصاف المنشورات وما تبحث عنه وأي رابط غير رابط الاستيراد الذي تعذّر وأسماء
     كتب الطبخ والوسوم وعناصر المشتريات وخطة الوجبات وكل ما تكتبه، ولا أي رسالة خطأ قد تقتبس
@@ -702,10 +752,10 @@
     الرسائل: نصائح لاستخدام التطبيق، ومزايا جديدة، ووصفات موسمية (لرمضان مثلاً)، وعروضنا نحن
     على برو وبريميوم. نكتب كل رسالة ونرسلها بأنفسنا من لوحة Firebase. لا نرسل أبداً إعلاناً
     لشركة أخرى، ولا تقول رسالة شيئاً عن وصفاتك أو خططك أو قوائمك. وأي سعر في عرض هو السعر الذي
-    يعرضه Google Play.</p>
+    يعرضه متجر التطبيقات لديك.</p>
   <p><strong>ما يُحفظ ومن يحفظه:</strong> لتوصيل الرسالة تمنح Google تثبيتك رمز تسجيل عشوائياً
     وتحتفظ به لتصل إلى هاتفك. يبقى الرمز بين هاتفك وGoogle: لا يمرّ عبر خادم الاستيراد لدينا،
-    ولا نراه أبداً. ولا يذهب معه شيء مما تحفظه في «وصفاتي». ولنختار من تصله كل رسالة لا نستخدم إلا
+    ولا نراه أبداً. وعلى آيفون وآيباد تسلّم Google كل رسالة إلى خدمة الإشعارات من Apple لتوصيلها. ولا يذهب معه شيء مما تحفظه في «وصفاتي». ولنختار من تصله كل رسالة لا نستخدم إلا
     ما تحتفظ به إحصاءات الاستخدام أصلاً (البند ١٠) — لغة التطبيق، وخطوات ثابتة مثل هل حفظتَ
     استيراداً — وللتثبيتات التي إحصاءاتها مفعّلة فقط. وتصل كل رسالة عبر قناة إشعارات خاصة بها
     اسمها «نصائح وأخبار»، منفصلة عن مؤقتات الطبخ وتذكير التجربة.</p>
@@ -714,6 +764,8 @@
     عند نافذة أندرويد نفسها نهائي؛ لا يسأل التطبيق بعده أبداً. ويمكنك إيقاف الرسائل في أي
     وقت: من الإعدادات › عن وصفاتي › «الإشعارات» تفتح إعدادات الإشعارات في أندرويد للتطبيق،
     فتُوقف «نصائح وأخبار» وحدها (فتبقى مؤقتات الطبخ وتذكير التجربة تعمل) أو الإشعارات كلها.
+    وعلى آيفون وآيباد يسألك iOS مرة واحدة هل تسمح لـ«وصفاتي» بإرسال الإشعارات، ويمكنك تغيير إجابتك
+    من إعدادات آيفون › الإشعارات › وصفاتي، وهي تشمل هناك مؤقتات الطبخ وتذكير التجربة أيضاً.
     والرسالة التي تصل والتطبيق مفتوح لا تظهر. ولا تسجّل نُسخ التطبيق المصنوعة للتطوير شيئاً.</p>
   <p>تتعامل Google مع الرمز وفق سياسة الخصوصية الخاصة بها وشروط Firebase:
     <a href="https://firebase.google.com/support/privacy?hl=ar">الخصوصية والأمان في Firebase</a>.</p>
@@ -723,10 +775,11 @@
     خدمة Google لذلك: نصائح لاستخدام التطبيق، ومزايا جديدة، ووصفات موسمية (لرمضان مثلاً)،
     وعروضنا نحن على برو وبريميوم. وكما في رسائل البند ١١، نكتب كل رسالة ونجدولها بأنفسنا من
     لوحة Firebase. لا نعرض أبداً إعلاناً لشركة أخرى، ولا تقول رسالة شيئاً عن وصفاتك أو خططك أو
-    قوائمك. وأي سعر في عرض هو السعر الذي يعرضه Google Play. تظهر الرسالة بطاقةً أو شريطاً
+    قوائمك. وأي سعر في عرض هو السعر الذي
+    يعرضه متجر التطبيقات لديك. تظهر الرسالة بطاقةً أو شريطاً
     علوياً، ولا تظهر أبداً فوق وضع الطبخ أو محرّر الوصفة أو الاستيراد أو شاشتي الخطط والشراء، ولا
     في أول مرة تفتح فيها التطبيق. وقد يفتح زرّها إحدى شاشات التطبيق، ولا يأخذك أبداً إلى صفحة
-    ويب (عدا Google Play لتحديث التطبيق).</p>
+    ويب (عدا متجر التطبيقات لديك لتحديث التطبيق).</p>
   <p><strong>ما يُجلب وما يُبلَّغ عنه:</strong> لتصل إلى الرسائل المخصصة لتثبيتك يطلبها Firebase من
     خوادم Google بمعرّف التثبيت الخاص بـFirebase، وهو معرّف عشوائي لتثبيتك وليس اسمك ولا حساباً،
     مع إصدار التطبيق ولغته. ثم يبلّغ Google Analytics، بأحداث Firebase التلقائية، بأن رسالة
@@ -764,9 +817,10 @@
 
   <h2>١٦. لماذا نتعامل مع البيانات</h2>
   <p>نتعامل مع القليل الذي نتعامل معه من البيانات لخمسة أسباب: لأنك تطلب ذلك (استيراد أو
-    ترجمة بالذكاء الاصطناعي تبدؤها بنفسك)؛ ولنقدّم لك ما اشتريته (مشترياتك عبر Google Play)؛
+    ترجمة بالذكاء الاصطناعي تبدؤها بنفسك)؛ ولنقدّم لك ما اشتريته (مشترياتك عبر Google Play أو App
+    Store)؛
     ولموافقتك حيث يشترط القانون ذلك (الإعلانات، البند ٨، وإحصاءات الاستخدام، البند ١٠،
-    والرسائل منا، البند ١١، التي يطلب منك أندرويد السماح بها، والرسائل داخل التطبيق، البند ١٢،
+    والرسائل منا، البند ١١، التي يطلب منك هاتفك السماح بها، والرسائل داخل التطبيق، البند ١٢،
     التي تتبع مفتاح الإحصاءات)؛ ولتحسين التطبيق وإصلاح الأعطال
     (إحصاءات الاستخدام وتقارير الأعطال، البند ١٠)، ويمكنك إيقاف ذلك في أي وقت؛ ولنخبرك
     بالنصائح والمزايا والعروض إن سمحتَ بذلك (البندان ١١ و١٢).</p>
@@ -780,7 +834,7 @@
 
   <h2>١٨. النقل إلى دول أخرى</h2>
   <p>قد يعالج خادم الاستيراد لدينا (على Cloudflare) وGoogle (Gemini وAdMob وFirebase وGoogle Play)
-    البيانات خارج بلدك، وفق شروط حماية البيانات الخاصة بكل منهما.</p>
+    وApple (App Store وApp Attest والإشعارات) البيانات خارج بلدك، وفق شروط حماية البيانات الخاصة بكل منهما.</p>
 
   <h2>١٩. تغييرات هذه السياسة</h2>
   <p>قد نُحدّث هذه السياسة كلما أضاف التطبيق ميزات جديدة. يظهر أي تغيير على هذه الصفحة مع
