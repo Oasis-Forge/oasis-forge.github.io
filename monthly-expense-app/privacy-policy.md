@@ -6,7 +6,7 @@ title: Privacy Policy – Monthly Expenses
 
 # Privacy Policy
 
-_Last updated: 2 November 2026_
+_Last updated: 10 December 2026_
 
 This policy explains how the **Monthly Expenses** app ("the app"), by Oasis Forge, handles your information. It covers the app on Android, iOS, macOS, Windows, and Linux.
 
@@ -16,7 +16,7 @@ This policy explains how the **Monthly Expenses** app ("the app"), by Oasis Forg
 
 Your records — your transactions, attachments, and the automatic backups the app keeps for undo — are kept out of your phone's own automatic backup. On Android, this app never lets Google Drive back up any of the app's data on its own, including your settings and the widget's numbers. On iOS, the app asks iOS to leave the folders holding your records, and the numbers shown on the home-screen widget, out of an iCloud backup and a computer backup taken over a cable; your settings are not covered by that request, so iOS can still carry them in a backup like it would for any other app. Reinstalling the app therefore starts you with nothing — the way to carry your data over is a backup you saved yourself. Moving to a new phone with Android's own transfer still brings it with you on Android 12 and later, because a device-to-device move is you taking your own data with you rather than a copy kept somewhere; on Android 11 and below, that transfer does not carry it either. On iOS, a device-to-device move (Quick Start) is expected not to carry it either, but Apple does not document exactly what such a move keeps, so a backup you saved yourself is the reliable way to bring it to a new iPhone.
 
-The app shows **banner ads** on two of its screens, and a **full-screen ad** once you have done ten things in the app that day, shown when you finish something such as a PDF report or a CSV export — through Google AdMob. Ads are the only reason the app uses the internet at all. AdMob receives technical information about your device in order to choose and count an ad — never anything you have recorded. You can buy "Remove ads" once, and then the ad software is never started at all.
+The app shows **banner ads** at the bottom of some of its screens, and a **full-screen ad** once you have done ten things in the app that day, shown when you finish something such as a PDF report or a CSV export — through Google AdMob. Ads are the only reason the app uses the internet at all. AdMob receives technical information about your device in order to choose and count an ad — never anything you have recorded. You can buy "Remove ads" once, and then the ad software is never started at all.
 
 On Windows, Linux and macOS there are no ads, and the app makes no network connections whatsoever.
 
@@ -25,7 +25,7 @@ On Windows, Linux and macOS there are no ads, and the app makes no network conne
 - Your transactions (amount, category, account, date, and an optional title and note), transfers between accounts, accounts and their opening balances, categories, budgets, savings goals, recurring transactions, and notes (text, and an optional due date, amount, and category). They are saved in a local database.
 - Reminders you set on a note, which your device shows at the time you chose. They are scheduled with your device's own notification system and hold only the note's text, or, when app lock is on, nothing but the app's name.
 - Other notifications: alerts about your budgets, reminders of entries that are due, and a reminder on a day with nothing logged (which slows to weekly if you don't use it). They hold only short text about your own numbers, and they too are scheduled on your device by its own notification system, and nothing is sent anywhere for them.
-- Items you delete (including savings goals, and an account deleted with its entries), which stay in the app's trash for 30 days so you can restore them, and are then removed for good.
+- Transactions, transfers and notes you delete (including those deleted along with an account), which stay in the app's trash for 30 days so you can restore them, and are then removed for good. A savings goal you delete can be brought back only with the Undo shown right after; its record stays on your device for the same 30 days, and is then removed for good too.
 - Up to five automatic backups of your data, saved in the app's private folder before each restore so the restore can be undone.
 - Your settings, such as currency, theme, the first day of the month and week, and whether app lock and the backup reminder are on.
 
@@ -37,7 +37,7 @@ The developer has no access to any of it.
 
 ## Advertising
 
-The free app shows a banner at the bottom of the Home screen and the bottom of the Insights screen. It also shows a full-screen ad right after you finish something and are on your way out of it (leaving Insights for Home, or after a PDF report, a CSV export, or a finished import), but only after ten things done in the app that day (an entry saved or a screen opened). Each ad shown starts that count again. They are served by **Google AdMob** (Google Ireland Limited / Google LLC), and they are why the Android app asks for internet access.
+The free app shows a banner at the bottom of the screens you read: Home, Insights, Plan, Budgets, Recurring, Savings goals, Notes, Search and Recent activity. It also shows a full-screen ad right after you finish something and are on your way out of it (leaving Insights or Plan for Home, closing Savings goals, Notes or Search, or after a PDF report is made or shared, a CSV export, a finished import, or a backup you saved), but only after ten things done in the app that day (an entry saved or a screen opened). Each ad shown starts that count again. They are served by **Google AdMob** (Google Ireland Limited / Google LLC), and they are why the Android app asks for internet access.
 
 **What the app never gives the advertiser.** AdMob is handed nothing you have recorded: no amounts, titles, notes, categories, accounts, attachments or search terms, and no keywords derived from any of them. The request the app makes carries no information about you at all.
 
@@ -52,7 +52,7 @@ Google uses these to choose an ad, count and measure it, and detect fraud. Googl
 
 **Your choice.** In the EEA, the UK and Switzerland the app shows Google's consent form before it requests its first ad, and you can change your answer at any time from **Settings → Privacy options**. On iOS, wherever you are, the app also asks once, through iOS's own prompt and after that consent form where there is one, whether ads may be chosen using your device's advertising identifier; you can change that answer later in your iPhone's **Settings → Privacy & Security → Tracking**. Saying no to either still shows ads, just not personalised ones; it never means fewer features or a nagging reminder, and it changes nothing about what you record, which the advertiser is never given either way.
 
-**No ads before you have looked round.** No ad is requested, and neither the consent form nor iOS's tracking prompt appears, until the setup page and the walkthrough are finished, and the full-screen ad is never requested during your first session with the app. No ad loads while the app is locked, and there are no ads on the entry forms, the walkthrough, a dialog, the home-screen widget or the PDF report itself — only the two banner slots and the full-screen ad described above. Buying "Remove ads" (below) hides that one too, on the same switch as the banners.
+**No ads before you have looked round.** No ad is requested, and neither the consent form nor iOS's tracking prompt appears, until the setup page and the walkthrough are finished, and the full-screen ad is never requested during your first session with the app. No ad loads while the app is locked, there are no ads at all on the entry forms, the walkthrough or a dialog, or in the home-screen widget or the PDF report itself, and no banner on Settings, Backup, Trash or import — only the banner slots and the full-screen ad described above. Buying "Remove ads" (below) hides that one too, on the same switch as the banners.
 
 **Children.** The app is a general-purpose tool and is not directed at children, and we do not knowingly collect anything from them. Where a store's family policy applies, the ads must be suitable for it.
 
