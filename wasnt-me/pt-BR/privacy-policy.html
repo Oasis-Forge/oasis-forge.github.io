@@ -27,9 +27,9 @@
 :root{color-scheme:light dark;--bg:#fbf8f1;--fg:#2a2433;--muted:#675f72;--link:#8a3b00;--line:#e2dacb;--note:#f1e9d6}
 @media (prefers-color-scheme:dark){:root{--bg:#262030;--fg:#efe9f5;--muted:#b4abc0;--link:#ffb870;--line:#443b52;--note:#332b40}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Thai","Noto Sans JP","Noto Sans KR","Noto Sans TC",sans-serif}
+body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Thai","Noto Sans JP","Noto Sans KR","Noto Sans TC",sans-serif}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
-h1{font-size:2rem;line-height:1.25;margin:.5rem 0}
+h1{font-size:clamp(1.5rem,7.5vw,2rem);line-height:1.25;margin:.5rem 0}
 h2{font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .4rem;padding-top:.8rem;border-top:1px solid var(--line)}
 a{color:var(--link)}
 ul{padding-inline-start:1.4rem}
@@ -128,7 +128,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <li>informações de diagnóstico sobre o jogo e a biblioteca de anúncios, como o tempo que levam para iniciar e o desempenho;</li>
 <li>um ID de conjunto de aplicativos: um ID aleatório que o Android dá aos aplicativos de um mesmo desenvolvedor em um dispositivo. Ele não é o ID de publicidade e não é compartilhado com aplicativos de outros desenvolvedores.</li>
 </ul>
-<p>Ele é enviado criptografado. O Google o trata conforme a própria <a href="https://policies.google.com/privacy">política de privacidade</a> (veja também <a href="https://policies.google.com/technologies/partner-sites">como o Google usa informações de aplicativos que usam os serviços dele</a>), que limita como os dados de requisições marcadas como direcionadas a crianças são usados. A biblioteca de anúncios do Google inicia com o jogo, mesmo depois de "Remove ads", para que o anúncio para ganhar uma vida esteja pronto quando você quiser.</p>
+<p>Esses dados são enviados criptografados. O Google os trata conforme a própria <a href="https://policies.google.com/privacy">política de privacidade</a> (veja também <a href="https://policies.google.com/technologies/partner-sites">como o Google usa informações de aplicativos que usam os serviços dele</a>), que limita como os dados de requisições marcadas como direcionadas a crianças são usados. A biblioteca de anúncios do Google inicia com o jogo, mesmo depois de "Remove ads", para que o anúncio para ganhar uma vida esteja pronto quando você quiser.</p>
 <p><strong>O que recebemos</strong> do AdMob são só totais: quantos anúncios foram exibidos e quanto renderam. Nada ali diz quem você é, então não podemos consultar nem apagar nada que o Google tenha sobre o seu dispositivo; os controles de privacidade do próprio Google cuidam disso.</p>
 <h2 id="updates">Atualizações</h2>
 <p>No Android, quando o jogo abre, ele pergunta ao aplicativo Google Play Store do seu dispositivo se há uma versão mais nova do jogo, por meio da biblioteca de atualizações dentro do app do Google. Essa verificação é entre o seu dispositivo e o Google Play, que já conhece os aplicativos instalados por ele: o jogo não envia nada por conta própria. Se houver uma versão nova, a própria tela do Google Play atualiza o jogo.</p>

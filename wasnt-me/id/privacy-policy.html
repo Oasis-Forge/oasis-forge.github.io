@@ -27,9 +27,9 @@
 :root{color-scheme:light dark;--bg:#fbf8f1;--fg:#2a2433;--muted:#675f72;--link:#8a3b00;--line:#e2dacb;--note:#f1e9d6}
 @media (prefers-color-scheme:dark){:root{--bg:#262030;--fg:#efe9f5;--muted:#b4abc0;--link:#ffb870;--line:#443b52;--note:#332b40}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Thai","Noto Sans JP","Noto Sans KR","Noto Sans TC",sans-serif}
+body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Thai","Noto Sans JP","Noto Sans KR","Noto Sans TC",sans-serif}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
-h1{font-size:2rem;line-height:1.25;margin:.5rem 0}
+h1{font-size:clamp(1.5rem,7.5vw,2rem);line-height:1.25;margin:.5rem 0}
 h2{font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .4rem;padding-top:.8rem;border-top:1px solid var(--line)}
 a{color:var(--link)}
 ul{padding-inline-start:1.4rem}
@@ -121,7 +121,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <h2 id="ads">Iklan</h2>
 <p>Game ini menampilkan iklan dari Google AdMob: iklan singkat di antara ronde sesekali, dan satu iklan yang dapat Anda pilih untuk ditonton demi satu nyawa saat nyawa Anda habis. Iklan di antara ronde tidak pernah muncul di lima ronde pertama Anda, tepat setelah kucing Anda tertangkap, atau di Daily Crime, dan paling banyak satu iklan muncul setiap tiga ronde dan tiga menit. <strong>Remove ads</strong> mematikannya; iklan untuk nyawa tetap ada, dan hanya diputar saat Anda mengetuknya. Tidak ada banner, dan setiap iklan adalah milik Google sendiri, layar penuh, tidak pernah dibuat agar tampak seperti bagian dari game.</p>
 <p><strong>Diatur untuk anak-anak, bagi semua orang.</strong> Setiap permintaan iklan meminta Google memperlakukannya sebagai ditujukan kepada anak, dengan iklan berperingkat G (untuk khalayak umum) paling tinggi, dan dengan personalisasi dimatikan. Jadi tidak ada yang mendapat iklan yang dipersonalisasi atau pemasaran ulang, dan tidak ada yang dipakai untuk membangun profil tentang Anda. Game tidak menggunakan ID iklan perangkat Anda: game menghapus izin yang memungkinkannya, dan juga izin layanan iklan milik Android.</p>
-<p><strong>Apa yang dikumpulkan Google.</strong> Untuk menampilkan iklan, menghitungnya, membatasi seberapa sering iklan tampil, dan menghentikan penipuan, pustaka iklan Google ( Google Mobile Ads SDK, bagian dari game) mengumpulkan, sebagaimana dijelaskan Google:</p>
+<p><strong>Apa yang dikumpulkan Google.</strong> Untuk menampilkan iklan, menghitungnya, membatasi seberapa sering iklan tampil, dan menghentikan penipuan, pustaka iklan Google (Google Mobile Ads SDK, bagian dari game) mengumpulkan, sebagaimana dijelaskan Google:</p>
 <ul>
 <li>alamat internet (IP) perangkat Anda, yang dapat dipakai untuk memperkirakan lokasi umumnya (tidak pernah lokasi tepatnya);</li>
 <li>bagaimana iklan digunakan: mana yang ditampilkan, ditonton, atau diketuk, dan kapan game dibuka;</li>

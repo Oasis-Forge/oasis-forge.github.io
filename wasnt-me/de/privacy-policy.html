@@ -27,9 +27,9 @@
 :root{color-scheme:light dark;--bg:#fbf8f1;--fg:#2a2433;--muted:#675f72;--link:#8a3b00;--line:#e2dacb;--note:#f1e9d6}
 @media (prefers-color-scheme:dark){:root{--bg:#262030;--fg:#efe9f5;--muted:#b4abc0;--link:#ffb870;--line:#443b52;--note:#332b40}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Thai","Noto Sans JP","Noto Sans KR","Noto Sans TC",sans-serif}
+body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Thai","Noto Sans JP","Noto Sans KR","Noto Sans TC",sans-serif}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
-h1{font-size:2rem;line-height:1.25;margin:.5rem 0}
+h1{font-size:clamp(1.5rem,7.5vw,2rem);line-height:1.25;margin:.5rem 0}
 h2{font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .4rem;padding-top:.8rem;border-top:1px solid var(--line)}
 a{color:var(--link)}
 ul{padding-inline-start:1.4rem}
@@ -100,7 +100,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <li>eine von Unity erstellte Spieler-ID (das Spiel meldet sich anonym an: kein Name, keine E-Mail, kein Passwort);</li>
 <li>Ihr Freundescode (vier zufällige Buchstaben, die das Spiel erstellt, mit einer Zufallszahl, die Unity hinzufügt, wie KFQM#4821);</li>
 <li>Ihre Freundesliste und die Freundschaftsanfragen, die Sie senden und erhalten;</li>
-<li>jede offizielle Punktzahl des Tagesverbrechens: ihr Tag, den Schaden, die Sterne, ob Ihre Katze erwischt wurde, an wie vielen Tagen in Folge Sie es gespielt haben (und ob ein verpasster Tag verziehen wurde), mit Ihrer vorherigen Punktzahl;</li>
+<li>jede offizielle Punktzahl des Tagesverbrechens: ihr Tag, der Schaden, die Sterne, ob Ihre Katze erwischt wurde, an wie vielen Tagen in Folge Sie es gespielt haben (und ob ein verpasster Tag verziehen wurde), mit Ihrer vorherigen Punktzahl;</li>
 <li>Ihre Sterne insgesamt (jeder Stern, den Sie verdient haben, in jedem Level und seiner schweren Version), jedes Mal, wenn sie steigen;</li>
 <li>das Aussehen Ihrer Katze: als welche Figur Sie spielen und was sie trägt, oder das Aussehen Ihres eigenen Tiers: eine Katze oder welche Hunderasse, seine Farben sowie das Muster und der Körperbau einer Katze.</li>
 </ul>
@@ -128,7 +128,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <li>Diagnoseinformationen zum Spiel und zur Werbebibliothek, etwa wie lange sie zum Start brauchen und wie sie laufen;</li>
 <li>eine App-Set-ID: eine zufällige ID, die Android den Apps eines Entwicklers auf einem Gerät gibt. Sie ist nicht die Werbe-ID und wird nicht mit den Apps anderer Entwickler geteilt.</li>
 </ul>
-<p>Sie wird verschlüsselt gesendet. Google verarbeitet sie nach seiner eigenen <a href="https://policies.google.com/privacy">Datenschutzerklärung</a> (siehe auch <a href="https://policies.google.com/technologies/partner-sites">wie Google Informationen aus Apps verwendet, die seine Dienste nutzen</a>), die einschränkt, wie Daten aus Anfragen verwendet werden, die als an Kinder gerichtet gekennzeichnet sind. Die Werbebibliothek von Google startet mit dem Spiel, auch nach „Remove ads", damit die Werbung für ein Leben bereit ist, wenn Sie sie möchten.</p>
+<p>Diese Daten werden verschlüsselt gesendet. Google verarbeitet sie nach seiner eigenen <a href="https://policies.google.com/privacy">Datenschutzerklärung</a> (siehe auch <a href="https://policies.google.com/technologies/partner-sites">wie Google Informationen aus Apps verwendet, die seine Dienste nutzen</a>), die einschränkt, wie Daten aus Anfragen verwendet werden, die als an Kinder gerichtet gekennzeichnet sind. Die Werbebibliothek von Google startet mit dem Spiel, auch nach „Remove ads", damit die Werbung für ein Leben bereit ist, wenn Sie sie möchten.</p>
 <p><strong>Was wir erhalten,</strong> sind von AdMob nur Summen: wie viele Anzeigen gezeigt wurden und was sie eingebracht haben. Nichts darin sagt, wer Sie sind, deshalb können wir nichts nachschlagen oder löschen, was Google zu Ihrem Gerät hält; dafür gelten die Datenschutzeinstellungen von Google selbst.</p>
 <h2 id="updates">Updates</h2>
 <p>Auf Android fragt das Spiel beim Öffnen die Google-Play-Store-App auf Ihrem Gerät, ob eine neuere Version des Spiels erschienen ist, über die In-App-Updates-Bibliothek von Google. Diese Prüfung läuft zwischen Ihrem Gerät und Google Play, das die daraus installierten Apps ohnehin kennt: Das Spiel sendet von sich aus nichts. Wenn es eine gibt, aktualisiert der eigene Bildschirm von Google Play das Spiel.</p>

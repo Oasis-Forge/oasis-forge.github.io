@@ -27,9 +27,9 @@
 :root{color-scheme:light dark;--bg:#fbf8f1;--fg:#2a2433;--muted:#675f72;--link:#8a3b00;--line:#e2dacb;--note:#f1e9d6}
 @media (prefers-color-scheme:dark){:root{--bg:#262030;--fg:#efe9f5;--muted:#b4abc0;--link:#ffb870;--line:#443b52;--note:#332b40}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Thai","Noto Sans JP","Noto Sans KR","Noto Sans TC",sans-serif}
+body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Thai","Noto Sans JP","Noto Sans KR","Noto Sans TC",sans-serif}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
-h1{font-size:2rem;line-height:1.25;margin:.5rem 0}
+h1{font-size:clamp(1.5rem,7.5vw,2rem);line-height:1.25;margin:.5rem 0}
 h2{font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .4rem;padding-top:.8rem;border-top:1px solid var(--line)}
 a{color:var(--link)}
 ul{padding-inline-start:1.4rem}
@@ -120,7 +120,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <p>Viene inviato in forma cifrata. Unity lo tratta secondo la sua <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Informativa sulla privacy per giocatori e utenti di app</a>.</p>
 <h2 id="ads">Annunci</h2>
 <p>Il gioco mostra annunci di Google AdMob: uno breve tra un round e l'altro ogni tanto, e uno che puoi scegliere di guardare per ottenere una vita quando hai finito le vite. Gli annunci tra un round e l'altro non arrivano mai nei tuoi primi cinque round, subito dopo che il tuo gatto viene beccato, o nel Daily Crime, e ne arriva al massimo uno ogni tre round e tre minuti. <strong>Remove ads</strong> li disattiva; l'annuncio per una vita resta e parte solo quando lo tocchi. Non ci sono banner, e ogni annuncio è di Google, a schermo intero, mai fatto per sembrare parte del gioco.</p>
-<p><strong>Impostato per i bambini, per tutti.</strong> Ogni richiesta di annuncio dice a Google di trattarla come rivolta a un bambino, con annunci al massimo di categoria G (per tutti i pubblici) e con la personalizzazione disattivata. Quindi nessuno riceve annunci personalizzati o remarketing, e nulla viene usato per costruire un profilo su di te. Il gioco non usa l'ID pubblicitario del tuo dispositivo: toglie il permesso che glielo consentirebbe, e anche i permessi dei servizi pubblicitari di Android.</p>
+<p><strong>Impostati per i bambini, per tutti.</strong> Ogni richiesta di annuncio dice a Google di trattarla come rivolta a un bambino, con annunci al massimo di categoria G (per tutti i pubblici) e con la personalizzazione disattivata. Quindi nessuno riceve annunci personalizzati o remarketing, e nulla viene usato per costruire un profilo su di te. Il gioco non usa l'ID pubblicitario del tuo dispositivo: toglie il permesso che glielo consentirebbe, e anche i permessi dei servizi pubblicitari di Android.</p>
 <p><strong>Cosa raccoglie Google.</strong> Per mostrare gli annunci, contarli, limitare quanto spesso compaiono e fermare le frodi, la libreria pubblicitaria di Google (il Google Mobile Ads SDK, parte del gioco) raccoglie, come lo descrive Google:</p>
 <ul>
 <li>l'indirizzo internet (IP) del tuo dispositivo, che può essere usato per stimarne la posizione generale (mai la posizione precisa);</li>
@@ -128,7 +128,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <li>informazioni diagnostiche sul gioco e sulla libreria pubblicitaria, come il tempo che impiegano ad avviarsi e le loro prestazioni;</li>
 <li>un ID del set di app: un ID casuale che Android dà alle app di uno sviluppatore su un dispositivo. Non è l'ID pubblicitario, e non viene condiviso con le app di altri sviluppatori.</li>
 </ul>
-<p>Viene inviato in forma cifrata. Google lo tratta secondo la propria <a href="https://policies.google.com/privacy">informativa sulla privacy</a> (vedi anche <a href="https://policies.google.com/technologies/partner-sites">come Google usa le informazioni delle app che usano i suoi servizi</a>), che limita l'uso dei dati delle richieste contrassegnate come rivolte ai bambini. La libreria pubblicitaria di Google si avvia con il gioco, anche dopo «Remove ads», così l'annuncio per una vita è pronto quando lo vuoi.</p>
+<p>Questi dati vengono inviati in forma cifrata. Google li tratta secondo la propria <a href="https://policies.google.com/privacy">informativa sulla privacy</a> (vedi anche <a href="https://policies.google.com/technologies/partner-sites">come Google usa le informazioni delle app che usano i suoi servizi</a>), che limita l'uso dei dati delle richieste contrassegnate come rivolte ai bambini. La libreria pubblicitaria di Google si avvia con il gioco, anche dopo «Remove ads», così l'annuncio per una vita è pronto quando lo vuoi.</p>
 <p><strong>Cosa riceviamo</strong> da AdMob sono solo i totali: quanti annunci sono stati mostrati e quanto hanno reso. Nulla indica chi sei, quindi non possiamo cercare o eliminare nulla di ciò che Google conserva sul tuo dispositivo; se ne occupano i controlli sulla privacy di Google.</p>
 <h2 id="updates">Aggiornamenti</h2>
 <p>Su Android, quando il gioco si apre, chiede all'app Google Play Store del tuo dispositivo se è uscita una versione più recente del gioco, tramite la libreria di aggiornamenti in-app di Google. Quel controllo avviene tra il tuo dispositivo e Google Play, che già conosce le app installate da lì: il gioco non invia nulla di suo. Se ce n'è una, la schermata di Google Play aggiorna il gioco.</p>
