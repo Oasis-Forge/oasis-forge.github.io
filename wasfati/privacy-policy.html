@@ -89,7 +89,9 @@
   <p>If an import from a link fails because the page holds no recipe or couldn't be read, that
     link can go to Google Firebase with your usage statistics, without anything after a “?” or
     “#” (section 10). Firebase never gets a link that
-    imports. The only link that goes to our import server is a post's public video link, as above.</p>
+    imports. The links that go to our import
+    server are a post's public video link, as above, and a TikTok post's link when TikTok
+    published no transcript (section 3).</p>
 
   <h2>3. Importing with AI</h2>
   <p>Some sources need help understanding — a social post whose caption your phone couldn't
@@ -101,10 +103,13 @@
     phone — together with the app's install ID (section 1), to our import server. For a social
     post, that's the caption your phone read (section 2) or you pasted, or a screenshot you
     pick; the post's link itself isn't sent, except a
-    video post's public video link (section 2), which on YouTube is the post's own link. For a TikTok
+    video post's public video link (section 2), which on YouTube is the post's own link, and the
+    TikTok link below. For a TikTok
     post, that can also include the
     video's automatic transcript that TikTok publishes for the post, which your phone reads
     from TikTok and adds under the caption for you to check and edit before you tap Import.
+    When TikTok published no transcript, the TikTok post's link is sent too, so our server
+    can read the video itself as a last resort; your phone never downloads the video.
     For a web page with no recipe data, it's the
     page's readable text, which your phone reads from the page it already downloaded (section
     2) and shows you first, to check and edit, before you tap Import; the page's link itself
@@ -523,7 +528,8 @@
     الاستخدام، كما في أي استيراد ذكي (البند ٣).</p>
   <p>وإذا تعذّر الاستيراد من رابط لأن الصفحة لا تحمل وصفة أو تعذّرت قراءتها، فقد يذهب ذلك الرابط إلى
     Google Firebase مع إحصاءات الاستخدام، من دون ما يأتي بعد «?» أو «#» (البند ١٠). ولا يصل إلى Firebase أبداً رابط
-    تم استيراده. والرابط الوحيد الذي يصل إلى خادم الاستيراد لدينا هو رابط الفيديو العام للمنشور، كما سبق.</p>
+    تم استيراده. والروابط التي تصل إلى خادم الاستيراد لدينا هي رابط الفيديو العام
+    للمنشور، كما سبق، ورابط منشور TikTok حين لا تنشر TikTok تفريغاً نصياً (البند ٣).</p>
 
   <h2>٣. الاستيراد بالذكاء الاصطناعي</h2>
   <p>بعض المصادر تحتاج مساعدة لفهمها — منشور اجتماعي لم يجد هاتفك وصفه بنفسه (على Instagram أو
@@ -534,9 +540,10 @@
     مع معرّف التثبيت الخاص بالتطبيق (البند ١)، إلى خادم الاستيراد لدينا. وفي حالة المنشور
     الاجتماعي، يكون ذلك الوصف الذي قرأه هاتفك (البند ٢) أو النص الذي تلصقه، أو لقطة الشاشة التي
     تختارها؛ أما رابط المنشور نفسه فلا يُرسَل، إلا رابط الفيديو العام في منشور
-    الفيديو (البند ٢)، وهو في YouTube رابط المنشور نفسه. وفي حالة منشور TikTok قد يشمل ذلك أيضاً التفريغ
+    الفيديو (البند ٢)، وهو في YouTube رابط المنشور نفسه، ورابط TikTok المذكور أدناه. وفي حالة منشور TikTok قد يشمل ذلك أيضاً التفريغ
     النصي التلقائي لكلام الفيديو الذي تنشره TikTok للمنشور، يقرؤه هاتفك من TikTok ويضيفه تحت
-    الوصف لتراجعه وتعدّله قبل أن تضغط «استيراد». وفي حالة صفحة موقع لا تحمل بيانات وصفة، يكون ذلك
+    الوصف لتراجعه وتعدّله قبل أن تضغط «استيراد». وإذا لم تنشر TikTok تفريغاً نصياً، يُرسَل معه
+    رابط منشور TikTok ليقرأ خادمنا الفيديو بنفسه كحل أخير؛ ولا ينزّل هاتفك الفيديو أبداً. وفي حالة صفحة موقع لا تحمل بيانات وصفة، يكون ذلك
     نص الصفحة المقروء، يقرؤه هاتفك من الصفحة التي نزّلها (البند ٢) ويعرضه عليك أولاً لتراجعه
     وتعدّله قبل أن تضغط «استيراد»؛ أما رابط الصفحة نفسه فلا يُرسَل هو أيضاً.</p>
   <p>يرسل خادمنا ذلك إلى <strong>Gemini، نموذج الذكاء الاصطناعي من Google</strong>، الذي
