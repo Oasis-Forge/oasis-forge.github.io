@@ -10,7 +10,7 @@ title: Privacy Policy – Wasn't Me
 **Other languages:** [Español](es/privacy-policy) · [Português (Brasil)](pt-BR/privacy-policy) · [Deutsch](de/privacy-policy) · [Français](fr/privacy-policy) · [日本語](ja/privacy-policy) · [한국어](ko/privacy-policy) · [Italiano](it/privacy-policy) · [Türkçe](tr/privacy-policy) · [Bahasa Indonesia](id/privacy-policy) · [Русский](ru/privacy-policy) · [العربية](ar/privacy-policy) · [繁體中文](zh-Hant/privacy-policy) · [Polski](pl/privacy-policy) · [Tiếng Việt](vi/privacy-policy) · [ไทย](th/privacy-policy)
 <!-- languages:end -->
 
-_Last updated: 10 December 2026_
+_Last updated: 11 December 2026_
 
 This policy explains how **Wasn't Me** ("the game"), by Oasis Forge, handles your information, on Android and iOS.
 
@@ -55,7 +55,8 @@ The developer has no access to any of it on your device. Deleting the game delet
 Android device backs up its apps to your Google account, Android may keep a copy of the game's save in that backup,
 and bring it back when the game is installed again. That save holds the answer to the age question and, if you turned
 friends' scores on, their sign-in (the player ID and sign-in token), and your mugshots' pictures may be in it too. You
-can delete the backup in your Google account's backups.
+can delete the backup in your Google account's backups. On iPhone, a backup to iCloud or to a computer may hold the same
+things: you can delete an iCloud backup in your iPhone's iCloud settings, and a computer's on the computer.
 
 ## Your own pet's photo
 
@@ -177,9 +178,10 @@ Google Mobile Ads SDK, part of the game) collects, as Google describes it:
 
 - your device's internet (IP) address, which may be used to estimate its general location (never its precise location);
 - how the ads are used: which were shown, watched or tapped, and when the game was opened;
-- diagnostic information about the game and the ad library, such as how long they take to start and how they perform;
-- an app set ID: a random ID Android gives the apps of one developer on a device. It isn't the advertising ID, and
-  it's not shared with other developers' apps.
+- diagnostic information about the game and the ad library, such as how long they take to start, how they
+  perform and, on iPhone, reports of crashes;
+- an ID for the apps of one developer on your device: on Android the app set ID, a random ID Android gives them; on
+  iPhone a similar ID. It isn't the advertising ID, and it's not shared with other developers' apps.
 
 It's sent encrypted. Google handles it under its own [privacy policy](https://policies.google.com/privacy) (see also
 [how Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites)),
@@ -244,7 +246,7 @@ Google's [retention page](https://policies.google.com/technologies/retention) an
 ## Deleting your data
 
 - **On your device:** delete the game, or clear its data in your device's settings.
-  A copy in your Google account's backups (see
+  A copy in your Google account's, iCloud's or computer's backups (see
   [Information stored on your device](#information-stored-on-your-device)) is deleted there.
 - **Friends' scores, in the game:** tap **Leave friends' scores** (see [Leaving](#friends-scores-16-and-over)).
 - **Friends' scores, without the game:** email [oasisforge.support@gmail.com](mailto:oasisforge.support@gmail.com)
