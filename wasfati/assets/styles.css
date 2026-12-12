@@ -1,5 +1,5 @@
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
       --accent: #B04E26; --accent-text: #9d4220; --paper: #fcf8f0; --surface: #fffcf7;
       --ink: #30291f; --muted: #716455; --line: #e4d9c8; --peach: #f5e5d6;
       --band: #f4e9db; --third: #ede3ce; --sage: #e9ecde; --olive: #525e3e; --olive-dark: #293523; --on-olive: #f7f4e7;
@@ -171,13 +171,6 @@
             .download { grid-template-columns: 1.5fr 1fr; gap: 0; }
       .download-copy { padding: 40px 48px; }
       .download-photo { height: 100%; min-height: 380px; }
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --paper: #2b1f19; --surface: #3b2b23; --ink: #fff3e5; --muted: #e1c9b6; --line: #795947; --peach: #51372b; --band: #38271f; --third: #493b29; --sage: #3e4530; --olive: #d8dfbb; --olive-dark: #3c412f; --accent-text: #ffb68d; --shadow: 0 24px 55px #0006; }
-      .plate::before, .plate::after { border-color: #d8ab7c30; }
-      .feature:nth-child(3) .feature-stage { background: var(--third); }
-      .gallery img, .feature-stage img { border-color: #625243; }
-      .recipe-note { box-shadow: 0 12px 25px #0003; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
