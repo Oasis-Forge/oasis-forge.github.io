@@ -8,13 +8,13 @@ title: Privacy Policy – Stick It
 
 **Stick It**, by Oasis Forge
 
-Last updated: 21 November 2026
+Last updated: 12 December 2026
 
 This policy explains what information Stick It ("the game") uses, why, and the choices you have. In short:
 
 - Your game progress stays on your phone.
 - We do not run any servers.
-- We do not collect personal information.
+- We ourselves collect no personal information. Google's ad network does collect some, as described under Ads.
 
 The only outside services are Google's ad network and the store you install the game from: Google Play on Android and the App Store on iPhone.
 
@@ -32,7 +32,7 @@ We never receive a copy of it. If you uninstall the game or clear its data, your
 
 If backup is turned on in your phone's settings, your saved progress may be included in your phone's backup, as it is for other apps. That lets a new phone or a reinstall pick up where you left off. On Android the backup is handled by Google (Android Auto Backup, to your Google account) under its privacy policy. On iPhone it is handled by Apple (iCloud or a device backup) under Apple's privacy policy. You can turn it off in your phone's settings. We never see it.
 
-The game has no analytics or crash-reporting services of its own. The only tracking is the advertising described under Ads: on iPhone, ads use your advertising identifier only if you allow tracking in the prompt iOS shows. It does not ask for your name, email address, contacts, location, photos, camera or microphone.
+The game has no analytics or crash-reporting services of its own. The only tracking is the advertising described under Ads: on iPhone, ads use your advertising identifier only if you allow tracking in the prompt iOS shows. The game itself does not ask for your name, email address, contacts, location, photos, camera or microphone.
 
 ## Sharing your daily wheel result
 
@@ -48,11 +48,13 @@ The game is free and shows ads through **Google AdMob**.
 To show and measure ads, Google may collect information from your device, including:
 
 - your device's advertising ID;
-- your IP address;
+- your IP address, and an approximate location worked out from it;
 - your device model and operating system;
 - how you interact with the ads.
 
-Google uses this information as described in its own policies:
+Google uses and keeps this information as described in its own policies; we cannot see it or change how long Google keeps it. Google says it anonymises advertising data in its server logs by removing part of the IP address after 9 months and cookie information after 18 months.
+
+- How long Google keeps information: https://policies.google.com/technologies/retention
 
 - How Google uses information from apps that use its services: https://policies.google.com/technologies/partner-sites
 - Google's privacy policy: https://policies.google.com/privacy
