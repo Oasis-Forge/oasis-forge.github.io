@@ -124,10 +124,10 @@
     it's on your device, it stays there like any other recipe (section 1) — it leaves again
     only if you back it up, share it, or ask to translate it. While "Translate imports automatically" is on in Settings (it is on unless you turn it off), a recipe that comes back from an AI import in another language than the app's is translated the same way before it opens, and only the translation is kept.</p>
   <p>Translating a recipe into Arabic or English works the same way: it sends only that
-    recipe's words — its title, ingredient names and steps, never its amounts or its photo —
+    recipe's words — its title, ingredients and steps, never its photo. Amounts the app has read stay on your phone; an ingredient line it couldn't read goes as written —
     to the same server, which keeps nothing of it either, and on to Gemini, which keeps it for
     the same 55 days at most. When you translate a saved recipe, the translation is saved as a new recipe beside the original, on your phone. Translations are free and aren't counted.</p>
-  <p>To hold each install to the free 10 AI imports a month, the server keeps, under the install ID, a count of this month's imports: one number, never anything you sent. It deletes itself about 40 days later, and the app shows it to you.</p>
+  <p>To hold each install to the free 10 AI imports a month, the server keeps, under the install ID, a count of this month's imports: one number, never anything you sent. It deletes itself about 40 days later, and the app shows it to you. To stop a runaway app or script, it also counts the install's AI imports in the current hour (at most 20), a number that deletes itself after two hours.</p>
   <p>If you're a Premium subscriber, each AI import also carries proof of that
     subscription (section 9), and so does opening the subscription page, so it can show when
     Premium renews or ends. On Android it is the
@@ -309,8 +309,7 @@
   <p><strong>What it collects:</strong> that app-instance ID; your device's advertising ID (on
     iPhone and iPad, only if you allow tracking); the device model, Android or iOS version and
     language; a rough location worked out from your IP
-    address (a country or city, never GPS); which key steps happen in the app — an import
-    saved, cook mode started, the walkthrough finished, a backup saved, a grocery list or a
+    address (a country or city, never GPS); which key steps happen in the app — an import saved, an AI import sent or failed, a translation saved, cook mode started or finished, the walkthrough finished, a backup saved, a grocery list or a
     plan entry added, a recipe shared, a built-in recipe saved, the way you came into the
     import screen, a notification or in-app message you tapped (only which screen it opens),
     your answer to the notification question (allowed, refused or not now), the built-in example
@@ -378,10 +377,7 @@
     and the trial reminder.</p>
   <p><strong>Your choices:</strong> on Android 13 and later the app asks first: once when the
     walkthrough ends and, if you said “Not now”, once more on a card on the library home that
-    you can close. A refusal at Android's own prompt is final; the app never asks again. You
-    can stop the messages at any time: Settings → About → “Notifications” opens Android's
-    notification settings for the app, where you can switch off “Tips and news” alone (cook
-    timers and the trial reminder keep working) or all notifications. On iPhone and iPad, iOS asks
+    you can close. You can stop the messages at any time with the “Notifications” switch in Settings: turning it off deletes this install's messaging registration, so no message can reach it. Turning it back on asks again if Android still lets the app ask, and otherwise opens Android's notification settings for the app, where you can also switch off “Tips and news” alone (cook timers and the trial reminder keep working) or all notifications. On iPhone and iPad, iOS asks
     once whether Wasfati may send notifications, and you can change your answer in your iPhone's
     Settings → Notifications → Wasfati. There it covers cook timers and the trial reminder too. A message that arrives
     while the app is open shows nothing. Builds made for development never register.</p>
@@ -426,8 +422,7 @@
     everything it stored.</p>
   <p>What you send for an AI import or a translation (section 3) is never kept on our server.
     Google, our service provider, keeps it for up to 55 days to detect abuse, and doesn't use it
-    to improve its products. The two monthly counts kept under your
-    install ID delete themselves about 40 days later.</p>
+    to improve its products. The month's import count kept under your install ID deletes itself about 40 days later, and the hourly count after two hours.</p>
   <p>Usage statistics and crash reports (section 10) are deleted by Google after 14 months and
     90 days. Turning the switch off clears the app-instance ID on your phone at once, and
     uninstalling removes it too.</p>
@@ -444,8 +439,7 @@
     <a href="mailto:oasisforge.support@gmail.com">oasisforge.support@gmail.com</a>.</p>
 
   <h2>16. Why we handle data</h2>
-  <p>We handle the little data we do for five reasons: because you ask for it (an AI import or
-    translation you start); to provide what you bought (your Google Play or App
+  <p>We handle the little data we do for five reasons: because you ask for it (an AI import or translation you start, including the automatic translation of an AI import while that setting is on); to provide what you bought (your Google Play or App
     Store purchases); with your
     consent, where the law asks for it (ads, section 8, usage statistics, section 10,
     messages from us, section 11, which your phone asks you to allow, and messages inside the
@@ -563,9 +557,9 @@
     جهازك، تبقى هناك كأي وصفة أخرى (البند ١) — ولا تغادره مرة أخرى إلا إن نسخته احتياطياً أو
     شاركته أو طلبت ترجمته. وما دام خيار «ترجمة الوصفات المستوردة تلقائيًا» مفعّلاً في الإعدادات (وهو مفعّل ما لم توقفه)، فإن الوصفة التي تعود من استيراد ذكي بلغة غير لغة التطبيق تُترجَم بالطريقة نفسها قبل أن تُفتح، ولا يُحفظ إلا الترجمة.</p>
   <p>وترجمة الوصفة إلى العربية أو الإنجليزية تعمل بالطريقة نفسها: تُرسَل فقط كلمات تلك الوصفة —
-    عنوانها وأسماء مكوّناتها وخطواتها، لا مقاديرها ولا صورتها أبداً — إلى الخادم نفسه، الذي لا
+    عنوانها ومكوّناتها وخطواتها، لا صورتها أبداً. وتبقى المقادير التي قرأها التطبيق على هاتفك، أما سطر مكوّن لم يستطع قراءته فيُرسل كما كُتب — إلى الخادم نفسه، الذي لا
     يحتفظ بشيء منها هي أيضاً، ثم إلى Gemini الذي يحتفظ بها المدة نفسها، ٥٥ يوماً على الأكثر. وعندما تترجم وصفة محفوظة، تُحفظ الترجمة وصفةً جديدة بجانب الأصلية، على هاتفك. والترجمة مجانية ولا تُحتسب.</p>
-  <p>وليبقى كل تثبيت ضمن الحدّ المجاني — ١٠ استيرادات ذكية في الشهر — يحتفظ الخادم، تحت معرّف التثبيت، بعدد استيرادات هذا الشهر: رقم واحد فقط، لا شيء مما أرسلتَه. ويُحذف من تلقاء نفسه بعد نحو ٤٠ يوماً، ويعرضه التطبيق لك.</p>
+  <p>وليبقى كل تثبيت ضمن الحدّ المجاني — ١٠ استيرادات ذكية في الشهر — يحتفظ الخادم، تحت معرّف التثبيت، بعدد استيرادات هذا الشهر: رقم واحد فقط، لا شيء مما أرسلتَه. ويُحذف من تلقاء نفسه بعد نحو ٤٠ يوماً، ويعرضه التطبيق لك. ولإيقاف تطبيق أو برنامج يُكثر الطلبات، يعدّ الخادم أيضاً استيرادات التثبيت الذكية في الساعة الحالية (٢٠ على الأكثر)، وهو رقم يُحذف من تلقاء نفسه بعد ساعتين.</p>
   <p>وإذا كنتَ مشتركاً في بريميوم، يحمل كل استيراد ذكي أيضاً ما يثبت ذلك الاشتراك (البند ٩)،
     وكذلك فتحُ صفحة الاشتراك، لتعرض متى يتجدد بريميوم أو ينتهي. وهو في أندرويد رمز
     شراء الاشتراك من Google Play، وفي آيفون وآيباد رقم معاملة الاشتراك في App Store. به يسأل خادمنا
@@ -726,7 +720,7 @@
     التثبيت إلا بمعرّف عشوائي خاص به لنسخة التطبيق.</p>
   <p><strong>ما يجمعه:</strong> معرّف نسخة التطبيق هذا؛ والمعرّف الإعلاني لجهازك (في آيفون
     وآيباد، فقط إن سمحتَ بالتتبّع)؛ وطراز الجهاز وإصدار أندرويد أو iOS واللغة؛ وموقعاً تقريبياً يُستنتج من عنوان IP (دولة أو مدينة، لا GPS أبداً)؛
-    والخطوات الرئيسية التي تحدث في التطبيق — استيراد محفوظ، أو بدء وضع الطبخ، أو إنهاء الجولة
+    والخطوات الرئيسية التي تحدث في التطبيق — استيراد محفوظ، أو استيراد ذكي أُرسل أو تعذّر، أو ترجمة محفوظة، أو بدء وضع الطبخ أو إنهاؤه، أو إنهاء الجولة
     التعريفية، أو حفظ نسخة احتياطية، أو إضافة مشتريات أو بند في الخطة، أو مشاركة وصفة، أو حفظ
     وصفة مدمجة في التطبيق، أو الطريقة التي وصلت بها إلى شاشة الاستيراد، أو إشعار أو رسالة داخل
     التطبيق نقرت عليها (واسم الشاشة التي تفتحها فقط)، أو جوابك عن سؤال الإشعارات (سمحتَ أو
@@ -786,10 +780,7 @@
     استيراداً — وللتثبيتات التي إحصاءاتها مفعّلة فقط. وتصل كل رسالة عبر قناة إشعارات خاصة بها
     اسمها «نصائح وأخبار»، منفصلة عن مؤقتات الطبخ وتذكير التجربة.</p>
   <p><strong>خياراتك:</strong> في أندرويد ١٣ وما بعده يسألك التطبيق أولاً: مرة عند انتهاء الجولة
-    التعريفية، ثم مرة أخرى، إن قلتَ «ليس الآن»، في بطاقة على شاشة المكتبة يمكنك إغلاقها. والرفض
-    عند نافذة أندرويد نفسها نهائي؛ لا يسأل التطبيق بعده أبداً. ويمكنك إيقاف الرسائل في أي
-    وقت: من الإعدادات › عن وصفاتي › «الإشعارات» تفتح إعدادات الإشعارات في أندرويد للتطبيق،
-    فتُوقف «نصائح وأخبار» وحدها (فتبقى مؤقتات الطبخ وتذكير التجربة تعمل) أو الإشعارات كلها.
+    التعريفية، ثم مرة أخرى، إن قلتَ «ليس الآن»، في بطاقة على شاشة المكتبة يمكنك إغلاقها. ويمكنك إيقاف الرسائل في أي وقت بمفتاح «الإشعارات» في الإعدادات: إيقافه يحذف تسجيل الرسائل لهذا التثبيت، فلا تصله أي رسالة. وتشغيله من جديد يسأل مرة أخرى إن كان أندرويد ما زال يسمح للتطبيق بالسؤال، وإلا فيفتح إعدادات الإشعارات في أندرويد للتطبيق، حيث يمكنك أيضاً إيقاف «نصائح وأخبار» وحدها (فتبقى مؤقتات الطبخ وتذكير التجربة تعمل) أو الإشعارات كلها.
     وعلى آيفون وآيباد يسألك iOS مرة واحدة هل تسمح لـ«وصفاتي» بإرسال الإشعارات، ويمكنك تغيير إجابتك
     من إعدادات آيفون › الإشعارات › وصفاتي، وهي تشمل هناك مؤقتات الطبخ وتذكير التجربة أيضاً.
     والرسالة التي تصل والتطبيق مفتوح لا تظهر. ولا تسجّل نُسخ التطبيق المصنوعة للتطوير شيئاً.</p>
@@ -826,8 +817,7 @@
     موجودة، وتبقى محتفظة بها إلى أن تحذف أنت ذلك الملف بنفسك. وإزالة التطبيق تحذف كل ما حفظه.</p>
   <p>ما ترسله للاستيراد بالذكاء الاصطناعي أو للترجمة (البند ٣) لا يُحفظ على خادمنا أبداً. وتحتفظ به
     Google، مزوّد الخدمة لدينا، مدة أقصاها ٥٥ يوماً لكشف إساءة الاستخدام، ولا تستخدمه لتحسين
-    منتجاتها. أما العددان الشهريان المحفوظان تحت معرّف التثبيت
-    فيُحذفان من تلقاء نفسيهما بعد نحو ٤٠ يوماً.</p>
+    منتجاتها. أما عدد استيرادات الشهر المحفوظ تحت معرّف التثبيت فيُحذف من تلقاء نفسه بعد نحو ٤٠ يوماً، وعدد الساعة بعد ساعتين.</p>
   <p>وتحذف Google إحصاءات الاستخدام وتقارير الأعطال (البند ١٠) بعد ١٤ شهراً و٩٠ يوماً. وإيقاف
     المفتاح يمسح فوراً معرّف نسخة التطبيق على هاتفك، وإزالة التطبيق تمسحه أيضاً.</p>
 
@@ -842,8 +832,7 @@
     <a href="mailto:oasisforge.support@gmail.com">oasisforge.support@gmail.com</a>.</p>
 
   <h2>١٦. لماذا نتعامل مع البيانات</h2>
-  <p>نتعامل مع القليل الذي نتعامل معه من البيانات لخمسة أسباب: لأنك تطلب ذلك (استيراد أو
-    ترجمة بالذكاء الاصطناعي تبدؤها بنفسك)؛ ولنقدّم لك ما اشتريته (مشترياتك عبر Google Play أو App
+  <p>نتعامل مع القليل الذي نتعامل معه من البيانات لخمسة أسباب: لأنك تطلب ذلك (استيراد أو ترجمة بالذكاء الاصطناعي تبدؤها بنفسك، ومنها الترجمة التلقائية لاستيراد ذكي ما دام ذلك الخيار مفعّلاً)؛ ولنقدّم لك ما اشتريته (مشترياتك عبر Google Play أو App
     Store)؛
     ولموافقتك حيث يشترط القانون ذلك (الإعلانات، البند ٨، وإحصاءات الاستخدام، البند ١٠،
     والرسائل منا، البند ١١، التي يطلب منك هاتفك السماح بها، والرسائل داخل التطبيق، البند ١٢،
