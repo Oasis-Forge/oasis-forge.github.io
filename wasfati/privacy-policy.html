@@ -129,12 +129,10 @@
     the same 55 days at most. When you translate a saved recipe, the translation is saved as a new recipe beside the original, on your phone. Translations are free and aren't counted.</p>
   <p>To hold each install to the free 10 AI imports a month, the server keeps, under the install ID, a count of this month's imports: one number, never anything you sent. It deletes itself about 40 days later, and the app shows it to you. To stop a runaway app or script, it also counts the install's AI imports in the current hour (at most 20), a number that deletes itself after two hours.</p>
   <p>If you're a Premium subscriber, each AI import also carries proof of that
-    subscription (section 9), and so does opening the subscription page, so it can show when
-    Premium renews or ends. On Android it is the
+    subscription (section 9), and so does opening the subscription page or the membership sheet under the crown on the library home, so they can show when Premium renews or ends and which plan it is. On Android it is the
     subscription's Google Play purchase token; on iPhone and iPad it is the subscription's App Store
     transaction ID. Our server uses it to ask Google Play or Apple whether the subscription is still
-    active and until when, and raises that import to Premium's 100 a month; opening
-    the subscription page counts nothing. The server keeps only a one-way hash of
+    active and until when, and raises that import to Premium's 100 a month; opening either counts nothing. The server keeps only a one-way hash of
     it, together with the store's answer, for up to an hour, and the month's import count under that
     hash for up to 40 days; it never keeps the token or the transaction ID itself.</p>
   <p>On Android, with each AI import or translation, the app also asks Google Play for an integrity
@@ -561,10 +559,10 @@
     يحتفظ بشيء منها هي أيضاً، ثم إلى Gemini الذي يحتفظ بها المدة نفسها، ٥٥ يوماً على الأكثر. وعندما تترجم وصفة محفوظة، تُحفظ الترجمة وصفةً جديدة بجانب الأصلية، على هاتفك. والترجمة مجانية ولا تُحتسب.</p>
   <p>وليبقى كل تثبيت ضمن الحدّ المجاني — ١٠ استيرادات ذكية في الشهر — يحتفظ الخادم، تحت معرّف التثبيت، بعدد استيرادات هذا الشهر: رقم واحد فقط، لا شيء مما أرسلتَه. ويُحذف من تلقاء نفسه بعد نحو ٤٠ يوماً، ويعرضه التطبيق لك. ولإيقاف تطبيق أو برنامج يُكثر الطلبات، يعدّ الخادم أيضاً استيرادات التثبيت الذكية في الساعة الحالية (٢٠ على الأكثر)، وهو رقم يُحذف من تلقاء نفسه بعد ساعتين.</p>
   <p>وإذا كنتَ مشتركاً في بريميوم، يحمل كل استيراد ذكي أيضاً ما يثبت ذلك الاشتراك (البند ٩)،
-    وكذلك فتحُ صفحة الاشتراك، لتعرض متى يتجدد بريميوم أو ينتهي. وهو في أندرويد رمز
+    وكذلك فتحُ صفحة الاشتراك أو نافذة العضوية تحت التاج في شاشة المكتبة، لتعرضا متى يتجدد بريميوم أو ينتهي وأي خطة هو. وهو في أندرويد رمز
     شراء الاشتراك من Google Play، وفي آيفون وآيباد رقم معاملة الاشتراك في App Store. به يسأل خادمنا
     Google Play أو Apple هل الاشتراك ما زال فعّالاً وإلى متى، فيرفع ذلك الاستيراد إلى حدّ
-    بريميوم، ١٠٠ في الشهر؛ أما فتح صفحة الاشتراك فلا يُحتسب من شيء. ولا يحتفظ الخادم منه إلا بقيمة تجزئة أحادية الاتجاه، مع جواب المتجر، لمدة تصل إلى ساعة،
+    بريميوم، ١٠٠ في الشهر؛ أما فتح أيٍّ منهما فلا يُحتسب من شيء. ولا يحتفظ الخادم منه إلا بقيمة تجزئة أحادية الاتجاه، مع جواب المتجر، لمدة تصل إلى ساعة،
     وعدد استيرادات ذلك الشهر تحت تلك القيمة لمدة تصل إلى ٤٠ يوماً؛ ولا يحتفظ بالرمز ولا برقم
     المعاملة أبداً.</p>
   <p>في أندرويد، ومع كل استيراد ذكي أو ترجمة، يطلب التطبيق أيضًا من Google Play رمز تحقّق، ليتأكّد خادمنا
