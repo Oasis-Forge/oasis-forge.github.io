@@ -82,9 +82,11 @@
     fetches the video from the platform to hear what's said in it, and returns the steps and
     the words it heard; those words are kept in the recipe's notes on your phone. Your phone
     never downloads the video, and our server keeps neither the video, the link nor the words. For a Facebook or Instagram video, our server usually fetches the video
-    itself for a moment and passes only its sound (rarely, a short video whole) to Google in the
-    same import, because Google often can't open those links; we never store it.
-    Google keeps what it receives, the link or the sound, for up to 55 days to detect abuse, as with
+    itself for a moment and passes only its sound to Google in the
+    same import, because Google often can't open those links. When little is said in it and no
+    recipe was found, or its sound can't be separated, it passes the whole short video instead,
+    so the words written on its screen can be read. We never store it.
+    Google keeps what it receives, the link, the sound or the video, for up to 55 days to detect abuse, as with
     any AI import (section 3).</p>
   <p>A TikTok photo post can have its recipe written in its photos. If you choose to pick them,
     the app opens <strong>TikTok's own web page</strong> for that post inside Wasfati, without
