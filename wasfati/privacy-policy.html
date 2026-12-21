@@ -387,7 +387,9 @@
     a random registration token and holds it to find your phone. The token stays between your
     phone and Google: it never passes through our import server, and we never see it.
     On iPhone and iPad, Google passes each message to Apple's push service, which delivers it. Nothing
-    you keep in Wasfati goes with it. To choose who gets which message we use only what the
+    you keep in Wasfati goes with it. A message may carry a picture: your phone downloads it from the
+    picture's link, so the server that holds it sees your phone's IP address, as any web page
+    would. Nothing else is sent with that request. To choose who gets which message we use only what the
     usage statistics already hold (section 10) — the app's language, and fixed steps such as
     whether you have saved an import — and only for installs whose statistics are on. Each
     message arrives on its own notification channel, “Tips and news”, apart from cook timers
@@ -806,7 +808,7 @@
     يعرضه متجر التطبيقات لديك.</p>
   <p><strong>ما يُحفظ ومن يحفظه:</strong> لتوصيل الرسالة تمنح Google تثبيتك رمز تسجيل عشوائياً
     وتحتفظ به لتصل إلى هاتفك. يبقى الرمز بين هاتفك وGoogle: لا يمرّ عبر خادم الاستيراد لدينا،
-    ولا نراه أبداً. وعلى آيفون وآيباد تسلّم Google كل رسالة إلى خدمة الإشعارات من Apple لتوصيلها. ولا يذهب معه شيء مما تحفظه في «وصفاتي». ولنختار من تصله كل رسالة لا نستخدم إلا
+    ولا نراه أبداً. وعلى آيفون وآيباد تسلّم Google كل رسالة إلى خدمة الإشعارات من Apple لتوصيلها. ولا يذهب معه شيء مما تحفظه في «وصفاتي». وقد تحمل الرسالة صورة: ينزّلها هاتفك من رابطها، فيرى الخادم الذي يحفظها عنوان IP لهاتفك كما يراه أي موقع. ولا يُرسل شيء آخر مع هذا الطلب. ولنختار من تصله كل رسالة لا نستخدم إلا
     ما تحتفظ به إحصاءات الاستخدام أصلاً (البند ١٠) — لغة التطبيق، وخطوات ثابتة مثل هل حفظتَ
     استيراداً — وللتثبيتات التي إحصاءاتها مفعّلة فقط. وتصل كل رسالة عبر قناة إشعارات خاصة بها
     اسمها «نصائح وأخبار»، منفصلة عن مؤقتات الطبخ وتذكير التجربة.</p>
