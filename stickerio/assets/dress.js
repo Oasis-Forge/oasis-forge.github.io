@@ -5,14 +5,14 @@ import { calm, clamp, TAU } from "./sheet.js";
 import { styled, STYLES, fontOf } from "./words.js";
 import { bake, canvas, plateOf } from "./bake.js";
 
-// where the head, the eyes and the mouth are, in parts of the half size
+// where the head, the eyes and the mouth are, in parts of the half size, and how big a hat it takes
 const WHO = {
-  cat: { name: "cat", src: "stickers/cat.webp", nrm: "stickers/cat_n.webp", snd: "cat_meow", top: [0, -0.68], eyes: [0, -0.17, 0.5], lip: [0, 0.11] },
-  dog: { name: "dog", src: "stickers/dog.webp", nrm: "stickers/dog_n.webp", snd: "dog_bark", top: [0, -0.86], eyes: [0, -0.31, 0.48], lip: [0, 0.03] },
-  duck: { name: "duck", src: "feed/duck.webp", snd: "boing", rate: 1.5, top: [-0.1, -0.88], eyes: [-0.1, -0.52, 0.4], lip: [-0.12, -0.36] },
-  me: { name: "selfie", src: "feed/me.webp", snd: "laugh", top: [0, -0.84], eyes: [0, -0.1, 0.44], lip: [0, 0.14] },
-  donut: { name: "donut", src: "feed/donut.webp", snd: "spring_wobble", top: [0, -0.86], eyes: [0, -0.34, 0.52], lip: [0, 0.4] },
-  cactus: { name: "cactus", src: "feed/cactus.webp", snd: "scratch", rate: 1.3, top: [0, -0.84], eyes: [0.02, -0.36, 0.36], lip: [0.02, -0.19] },
+  pug: { name: "pug", src: "stickers/pug.webp", nrm: "stickers/pug_n.webp", snd: "sad_trombone", top: [0.1, -0.84], eyes: [0.19, -0.27, 0.56], lip: [0.21, -0.09] },
+  cat: { name: "cat", src: "stickers/cat.webp", nrm: "stickers/cat_n.webp", snd: "cat_meow", top: [0, -0.74], eyes: [-0.07, -0.42, 0.34], lip: [-0.06, -0.2], hat: 0.8 },
+  llama: { name: "llama", src: "feed/llama.webp", snd: "aww", top: [0, -0.86], eyes: [0, -0.08, 0.86], lip: [0, 0.34], hat: 1.1 },
+  joker: { name: "man in a hat", src: "stickers/joker.webp", nrm: "stickers/joker_n.webp", snd: "evil_laugh", top: [0.02, -0.84], eyes: [-0.04, -0.45, 0.22], lip: [-0.03, -0.32], hat: 0.66 },
+  pearl: { name: "girl with the pearl", src: "feed/pearl.webp", snd: "crowd_gasp", top: [-0.06, -0.82], eyes: [-0.35, -0.33, 0.32], lip: [-0.41, -0.07], hat: 0.8 },
+  sun: { name: "laughing face", src: "stickers/sun.webp", nrm: "stickers/sun_n.webp", snd: "laugh", top: [0, -0.84], eyes: [0, -0.15, 0.7], lip: [0, 0.08] },
 };
 // how the sticker sits in each frame, and what the frame is called
 const FRAMES = {
@@ -28,7 +28,7 @@ const any = (a) => a[Math.floor(Math.random() * a.length)], cap = (t) => t[0].to
 export class Dress {
   constructor(root) {
     this.root = root; const $ = (q) => root.querySelector(q), all = (q) => [...root.querySelectorAll(q)]; this.$ = $; this.all = all;
-    this.who = "cat"; this.set = { frame: null, line: null, fry: false, style: "comic", text: "", move: "sway", rate: 1 }; this.extras = []; this.pose = { x: 0, y: 0, half: 1 }; this.sq = this.vsq = 0; this.dx = this.dy = this.vx = this.vy = 0; this.act = -9; this.turns = []; this.cache = new Map();
+    this.who = "pug"; this.set = { frame: null, line: null, fry: false, style: "comic", text: "", move: "sway", rate: 1 }; this.extras = []; this.pose = { x: 0, y: 0, half: 1 }; this.sq = this.vsq = 0; this.dx = this.dy = this.vx = this.vy = 0; this.act = -9; this.turns = []; this.cache = new Map();
     this.stage = new Stage($(".mirror"), $(".mirror canvas"), () => this.fetch(), (t, dt) => this.draw(t, dt)); this.said = $(".tip");
     const tap = (q, f) => all(q).forEach((b) => b.addEventListener("click", () => { sound.wake(); f(b); }));
     tap("[data-tab]", (b) => { for (const o of all("[data-tab]")) o.setAttribute("aria-pressed", o === b); for (const p of all("[data-tray]")) p.hidden = p.dataset.tray !== b.dataset.tab; });
@@ -76,7 +76,7 @@ export class Dress {
   strike() { this.act = performance.now() / 1000; this.vsq += 9; const w = this.me; if (w.buf) sound.play(w.buf, { key: "dress", rate: this.set.rate }); else sound.play(w.snd || "pop", { key: "dress", rate: (w.rate || 1) * this.set.rate }); this.stage.wake(); }
   turn(f, talk = false) { sound.peel(); if (calm.matches) { f(); if (talk) this.strike(); this.stage.wake(); return; } this.turns.push({ f, talk, t: 0, T: 0.34 }); this.stage.wake(); }
   words(text, style, typing = false) { this.set.text = text.slice(0, 24); this.set.style = style; if (!typing) this.$("#saying").value = this.set.text; this.popWords = performance.now() / 1000; this.marks(); if (!typing) sound.slap(0.7); this.stage.wake(); }
-  spot(n) { const w = this.me, [where, size] = PARTS[n], j = () => (Math.random() - 0.5) * 0.14, side = this.extras.length % 2 ? 1 : -1; if (where === "top") return { x: w.top[0] + 0.02, y: w.top[1] - (n === "crown" ? 0.08 : 0.2), s: size, r: n === "party" ? 0.14 : -0.09 }; if (where === "eyes") return { x: w.eyes[0], y: w.eyes[1], s: w.eyes[2], r: -0.03 }; if (where === "lip") return { x: w.lip[0], y: w.lip[1], s: size * w.eyes[2] * 2.1, r: 0.02 }; if (where === "tear") return { x: w.eyes[0] + 0.24, y: w.eyes[1] + 0.3, s: size, r: 0 }; if (where === "temple") return { x: 0.52, y: w.top[1] + 0.12, s: size, r: 0.1 }; if (where === "low") return { x: 0.62 * side, y: 0.62, s: size, r: 0.08 * side }; return { x: (0.74 + j()) * side, y: -0.42 + j() * 2, s: size, r: 0.2 * side }; }
+  spot(n) { const w = this.me, [where, base] = PARTS[n], e = w.eyes[2], hat = w.hat || 1, size = where === "top" || where === "temple" ? base * hat : where === "tear" ? base * e * 2 : base, j = () => (Math.random() - 0.5) * 0.14, side = this.extras.length % 2 ? 1 : -1; if (where === "top") return { x: w.top[0] + 0.02, y: w.top[1] - (n === "crown" ? 0.08 : 0.2) * hat, s: size, r: n === "party" ? 0.14 : -0.09 }; if (where === "eyes") return { x: w.eyes[0], y: w.eyes[1], s: w.eyes[2], r: -0.03 }; if (where === "lip") return { x: w.lip[0], y: w.lip[1], s: size * w.eyes[2] * 2.1, r: 0.02 }; if (where === "tear") return { x: w.eyes[0] + 0.48 * e, y: w.eyes[1] + 0.6 * e, s: size, r: 0 }; if (where === "temple") return { x: w.top[0] + 0.52 * hat, y: w.top[1] + 0.12, s: size, r: 0.1 }; if (where === "low") return { x: 0.62 * side, y: 0.62, s: size, r: 0.08 * side }; return { x: (0.74 + j()) * side, y: -0.42 + j() * 2, s: size, r: 0.2 * side }; }
   part(n, quiet = false) {
     const i = this.extras.findIndex((e) => e.n === n); if (i >= 0) { this.extras.splice(i, 1); if (!quiet) sound.peel(); this.marks(); this.stage.wake(); return; }
     if (this.extras.length >= 6) { this.said.textContent = "Six is the most, in the app too. Take one off first."; sound.tock(); return; } const top = PARTS[n][0] === "top" && this.extras.findIndex((e) => PARTS[e.n][0] === "top"); if (top !== false && top >= 0) this.extras.splice(top, 1);
