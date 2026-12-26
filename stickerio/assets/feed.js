@@ -14,7 +14,7 @@ const OUT = {
   selfie: { says: "A selfie from 1901. It moves too.", out: [["hat"]], play: () => sound.play("evil_laugh", { key: "f3" }) },
   words: { says: "In any style. Tap it again.", out: [["words"]], play: (f) => { sound.play("rooster", { key: "f4", rate: 1 + 0.06 * (f.turn % 4) }); } },
   photos: { says: "A whole pack in one go.", out: [["feed/cookie.webp", -0.52, -0.44, 0.6, -0.16], ["stickers/burger.webp", 0.5, -0.42, 0.62, 0.12], ["stickers/record.webp", -0.5, 0.46, 0.56, 0.1], ["feed/gasp.webp", 0.5, 0.48, 0.58, -0.1]], play: () => [0, 1, 2, 3].forEach((i) => setTimeout(() => sound.note(i * 2 + 1), i * 95)) },
-  old: { says: "In a pack, and now it honks. On Android.", out: [["stickers/joker.webp"]], play: () => sound.play("air_horn", { key: "f6", gain: 0.8 }) },
+  old: { says: "In a pack, and now it honks.", out: [["stickers/joker.webp"]], play: () => sound.play("air_horn", { key: "f6", gain: 0.8 }) },
 };
 const MOUTH = 0.291;
 
