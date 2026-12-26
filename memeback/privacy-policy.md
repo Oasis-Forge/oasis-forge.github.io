@@ -3,9 +3,9 @@ title: Privacy Policy – Stickerio
 ---
 # Privacy Policy
 
-_Effective 25 December 2026._
+_Effective 26 December 2026._
 
-This policy covers the Stickerio app ("the app", formerly called Memeback), published by **Oasis Forge**.
+This policy covers the Stickerio app ("the app", formerly called Memeback) for Android and iPhone, published by **Oasis Forge**. The two apps differ in some places. What is different on iPhone is under **[On iPhone](#on-iphone)**, and for the iPhone app that part counts.
 
 ## Summary
 
@@ -14,6 +14,8 @@ Your images, their text and your sounds never leave your phone unless you move t
 Stickerio asks for no permission to see your photos and never looks through your gallery. A picture gets into the app only when you share it to Stickerio, pick it with Android's photo picker to make a sticker, import stickers from WhatsApp's own folder, take a selfie in the app, or open a sticker pack or a backup in it.
 
 Stickerio is free. A Stickerio Plus subscription (monthly or yearly, cancel any time in Google Play) gives you extras without a weekly limit (motion stickers, Smart cut, and stickers with more than one layer or with a style, frame, caption, voice or sound from Plus), more photos at a time in a pack from photos, more tools for your library, the weekly backup and no ads of any kind, and a one-time purchase removes ad breaks. The free version shows ads from Google (see **Ads** below). The app has no account, and nothing it keeps is in Android's cloud backup unless you turn that on (see **Backups and new phones** below).
+
+On iPhone there are no sticker tools to download, the photo picker is Apple's, you share stickers from WhatsApp to the app yourself, purchases go through the App Store, and the backup you can turn on is your iPhone's own. See **[On iPhone](#on-iphone)**.
 
 ## The uses of the internet
 
@@ -113,6 +115,30 @@ The app has no account. Nothing in it is tied to who you are.
 ## Deleting your information
 
 In the app, Settings has **Delete everything Stickerio keeps**. It removes the app's own sticker data: your sticker packs and the stickers in no pack, with their layers and how they were made, your groups and favourites, the stickers you imported, the copies Stickerio keeps of the pictures and videos you made stickers from or shared to it (inside the app, and in the "Stickerio" folders of Pictures and Movies), your sound library, drafts and made clips, and the app's other files and settings except the language, the note that you have already answered its request for a rating, and the usage limits (this week's count of free extras and the ads you were shown), which are counters, not your content. It does not touch the original pictures you picked or shared from, the memes you added before December 2026 that no sticker was made from (their files stay in your Pictures folder), pictures moved back from the private shelf, the downloaded models, the backup files you made or your purchase, which Google Play keeps under your Google account. A file the app can no longer delete by itself (for example after a reinstall) is left in your gallery for you to delete. Uninstalling the app, clearing its storage or a factory reset removes everything the app keeps. The counts are not tied to your name; turning off "Usage counts" in Settings stops them and resets the app instance id, and so does the delete.
+
+## On iPhone
+
+What this policy says holds for the iPhone app too, except where this part says otherwise. Where the text above speaks of Android, Google Play or a Google account, this part says what happens on iPhone instead. The parts **Memes added before December 2026**, **Private shelf**, **Home-screen widget** and **Permissions** are about the Android app only.
+
+- **Nothing to download.** On iPhone the cut-out is made on the phone by Apple's Vision, which is part of iOS. There is no cut-out model to download and no Smart cut, so the app never connects to Hugging Face.
+- **How pictures get in.** The app sees only what you choose in Apple's photo picker, what you share to it, a selfie you take in it, and a sticker pack or a backup you open in it. A photo that is only in iCloud is fetched by iPhone, not by the app. iPhone lets no app open WhatsApp's files, so the app reads no WhatsApp folder: you share stickers to Stickerio from a chat yourself. You can share up to 50 pictures or stickers at once.
+- **Copies stay inside the app.** Whatever you bring in is copied into the app's own storage, never into Photos: pictures, GIFs, videos and stickers, and a photo you add as a layer only as a temporary copy, as on Android. What you share to Stickerio waits there until you open the app. The app's copy of a picture or video can stay even if you make no sticker from it, or delete the sticker you made; **Delete everything** in Settings removes it, and so does deleting the app. A video over one minute or over 200 MB is not taken for a sticker.
+- **Deleting.** **Delete everything** in Settings does what it does on Android, but everything it removes is inside the app: nothing in Photos is touched. It also turns the iCloud backup off; a backup your iPhone has already made keeps what is in it until your iPhone makes the next one. Apple keeps the record of your purchases.
+- **Purchases through the App Store.** Stickerio Plus and Remove ads are bought, renewed, cancelled and restored through Apple's App Store with your Apple Account. Apple handles the payment and keeps the record. The app learns only which of its products you own and when they were bought, until when a plan runs and whether it renews, whether a purchase was refunded or shared with you by your family, and whether a free trial is open to you; it sees no payment details and no name. When the app asks for a rating, the question is Apple's own.
+- **Adding a pack to WhatsApp.** When you tap "Add to WhatsApp", the pack's name, author and icon, and its stickers with their sounds, emojis and descriptions, go to WhatsApp through the iPhone's clipboard: on this phone only, for up to one minute, in place of what you had copied. iPhone may ask you to let WhatsApp paste. Your original pictures are never in it. WhatsApp does not read from the app as it does on Android, and the permission described there does not exist on iPhone; in that minute another app could read the pack only by pasting, which iPhone can ask you about first.
+- **Telegram.** The copies of a pack's still stickers go the same way, for up to 3 minutes, and no file is kept. The app asks iPhone only whether WhatsApp is installed and whether some app opens Telegram's address; it learns nothing else about other apps.
+- **A pack as a file.** You choose where it goes in iPhone's share sheet. The app's own copy of the file is deleted at your next send or with **Delete everything**.
+- **iCloud backup, off at first.** None of your stickers, sounds or pictures is in your iPhone's own backup unless you turn on **Back up to iCloud** in Settings. Then your sticker packs and the stickers in no pack, with their sounds, how your edited stickers looked before the first edit, how each sticker was made, your groups and your favourites (up to 24 MB) are part of the backup your iPhone makes, in iCloud or on your computer. Never in it are your saved sounds, the pictures your stickers were made from, the pictures of their layers, imported stickers you have not put into a pack or edited, your purchases or your settings (but for the author name you last gave a pack). The app's language and its light or dark look can be in your iPhone's backup whether the switch is on or off. A sticker with layers goes as a finished picture. That backup is Apple's service, under Apple's terms; Stickerio sends nothing to us and cannot see it. Turn the switch off and the next backup leaves them out.
+- **A new iPhone.** There is no separate phone switch: use the iCloud backup or a backup file. Purchases come back from the App Store with the same Apple Account.
+- **Weekly backup (Stickerio Plus, off at first).** iPhone picks the moment, usually while the phone charges, and a backup that is due is also made when you open the app. iOS lets the app reach only the folder you picked. It can be on the phone, in iCloud Drive or in another cloud app; that service may then upload the file under its own terms.
+- **Usage counts.** They are the same counts, and nothing is sent before you say yes. A sticker you bring from WhatsApp counts as a share. Google's own data names the iPhone model and the iOS version, and has no `app_remove` or `app_clear_data`; automatic screen reporting is off here too. The counts carry neither the advertising identifier nor Apple's identifier for vendor.
+- **Ads and tracking.** The free version shows the same ads from Google, except after Organize, which is on Android only. Where the law asks for it, Google's consent form comes first. Google's software gets your iPhone's advertising identifier only if you tap Allow when iPhone asks whether Stickerio may track you. If you say no, or are not asked, ads may still show, without that identifier. You can change your answer in iPhone's Settings, under Privacy & Security, Tracking. Google's software may also read Apple's identifier for vendor, a number Apple gives to Oasis Forge's apps on this phone and to no one else's.
+- **What iPhone asks you.** If you refuse one of these, the rest of the app works.
+  - **Camera:** when you tap Selfie. What it sees is cut out on the phone and stays there.
+  - **Microphone:** when you first tap Record, or when the Selfie page first opens its camera. The sound stays on the phone.
+  - **Adding to Photos:** when you save a sticker or a clip to Photos from the share sheet. The app can only add to Photos; it cannot see what is there.
+  - **Tracking:** for ads, as said above.
+- **No notifications.** The app sends none. On newer iPhones, iOS itself shows the progress of a long job you started.
 
 ## Children
 
