@@ -72,11 +72,13 @@ export class Jar {
     const p = this.p, W = this.W, H = this.H, k = p.held ? 900 : 260, c = p.held ? 46 : 15, ax = (p.tx - p.x) * k - p.vx * c, ay = (p.ty - p.y) * k - p.vy * c; p.vx += ax * dt; p.vy += ay * dt; p.x += p.vx * dt; p.y += p.vy * dt;
     for (const o of this.things) {
       o.vx -= ax * dt * 0.8; o.vy += (1900 - ay * 0.8) * dt; o.vx = clamp(o.vx, -2600, 2600); o.vy = clamp(o.vy, -2600, 2600); o.x += o.vx * dt; o.y += o.vy * dt; o.a += o.va * dt; o.va *= 1 - 1.6 * dt;
-      if (o.x < o.r) { this.hit(-o.vx, o.x); o.x = o.r; o.vx = Math.abs(o.vx) * 0.42; o.va += o.vy * 0.0016; } if (o.x > W - o.r) { this.hit(o.vx, o.x); o.x = W - o.r; o.vx = -Math.abs(o.vx) * 0.42; o.va -= o.vy * 0.0016; }
+      if (o.x < o.r) { this.hit(-o.vx, o.x); o.x = o.r; if (o.vx < -60) o.va += o.vy * 0.0016; o.vx = Math.abs(o.vx) * 0.42; } if (o.x > W - o.r) { this.hit(o.vx, o.x); o.x = W - o.r; if (o.vx > 60) o.va -= o.vy * 0.0016; o.vx = -Math.abs(o.vx) * 0.42; }
       if (o.y < o.r) { this.hit(-o.vy, o.x); o.y = o.r; o.vy = Math.abs(o.vy) * 0.4; } if (o.y > H - o.r) { this.hit(o.vy - 120, o.x); o.y = H - o.r; o.vy = -Math.abs(o.vy) * 0.34; if (o.vy > -60) o.vy = 0; o.vx *= 1 - 3.4 * dt; o.va += (o.vx / o.r - o.va) * Math.min(1, 9 * dt); }
       o.va -= Math.sin(o.a) * 2.2 * dt;
     }
-    for (let i = 0; i < this.things.length; i++) for (let j = i + 1; j < this.things.length; j++) { const a = this.things[i], b = this.things[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, over = (a.r + b.r) * 0.9 - d; if (over <= 0) continue; const nx = dx / d, ny = dy / d, v = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny; a.x -= nx * over / 2; a.y -= ny * over / 2; b.x += nx * over / 2; b.y += ny * over / 2; if (v < 0) { const f = -v * 0.66; a.vx -= nx * f; a.vy -= ny * f; b.vx += nx * f; b.vy += ny * f; this.hit(-v * 0.8, a.x); } }
+    for (let i = 0; i < this.things.length; i++) for (let j = i + 1; j < this.things.length; j++) { const a = this.things[i], b = this.things[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, over = (a.r + b.r) * 0.9 - d; if (over <= 0) continue; const nx = dx / d, ny = dy / d, v = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny; a.x -= nx * over / 2; a.y -= ny * over / 2; b.x += nx * over / 2; b.y += ny * over / 2; if (v < 0) { const f = -v * (v > -170 ? 0.5 : 0.66); a.vx -= nx * f; a.vy -= ny * f; b.vx += nx * f; b.vy += ny * f; this.hit(-v * 0.8, a.x); } }
+    // the glass is always right, and a heap that hardly moves calms down
+    for (const o of this.things) { o.x = clamp(o.x, o.r, W - o.r); o.y = clamp(o.y, o.r, H - o.r); if (Math.hypot(o.vx, o.vy) < 130) { const q = 1 - 5 * dt; o.vx *= q; o.vy *= q; o.va *= 1 - 6 * dt; } }
   }
   draw() { const p = this.p; this.jar.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotate(${(p.x * 0.05).toFixed(2)}deg)`; for (const o of this.things) o.el.style.transform = `translate(${(o.x - o.r).toFixed(1)}px, ${(o.y - o.r).toFixed(1)}px) rotate(${o.a.toFixed(3)}rad)`; }
 }
