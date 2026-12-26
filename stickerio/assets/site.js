@@ -1,6 +1,7 @@
 import { Sheet, calm } from "./sheet.js";
 import { Maker } from "./maker.js";
 import { sound } from "./sound.js";
+import { bag } from "./stage.js";
 
 // Launch day: put the two store addresses here and the marks turn into links.
 const STORES = { play: "", appstore: "" };
@@ -53,3 +54,12 @@ async function hint() {
   sheet.onpoke = () => run.cancel(); await run.finished.catch(() => {}); setTimeout(hint, 7000);
 }
 setTimeout(hint, 2200);
+
+// the rest of the toys: each one comes when the page gets near it
+const near = (q, load) => { const e = $(q), o = new IntersectionObserver((x) => { if (x.at(-1).isIntersecting) { o.disconnect(); load(e); } }, { rootMargin: "900px 0px" }); o.observe(e); };
+const toys = window.stickerio;
+near("#feed", (e) => import("./feed.js").then((m) => { toys.feed = new m.Feed(e); }));
+near("#dress", (e) => import("./dress.js").then((m) => { toys.dress = new m.Dress(e); toys.own?.forEach((x) => toys.dress.own(x)); }));
+near("#pack", (e) => import("./pack.js").then((m) => { toys.pack = new m.Pack(e); }));
+// a sticker from the maker can be dressed and packed too
+const adopt = sheet.adopt.bind(sheet); sheet.adopt = (m) => { const x = { img: m.tex, buf: m.buf, move: m.motion, name: m.name }; bag.add(x); (toys.own ||= []).push(x); toys.dress?.own(x); return adopt(m); };

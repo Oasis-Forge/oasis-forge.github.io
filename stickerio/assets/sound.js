@@ -54,6 +54,19 @@ export const sound = {
   peel(pan = 0) { burst(2600, 0.09, 0.09, pan, "bandpass", 5200); },
   tock(pan = 0) { thump(210, 150, 0.05, 0.4, pan); burst(500, 0.03, 0.12, pan, "lowpass"); },
   snip(k = 0) { burst(5200 + 900 * k, 0.028, 0.16, 0, "bandpass"); burst(3000 + 500 * k, 0.02, 0.12, 0, "bandpass", 0, 0.035); },
+  crunch(k = 0) { burst(1500 + 500 * (k % 2), 0.05, 0.34, 0, "bandpass", 700); burst(3400, 0.03, 0.14, 0, "bandpass", 0, 0.018); thump(170 - 20 * (k % 2), 90, 0.06, 0.3, 0); },
+  gulp() { thump(340, 120, 0.13, 0.5, 0); },
+  /** Something comes back up. [k] is how big it is. */
+  burp(k = 0.4) {
+    if (!ctx) return; const t = ctx.currentTime, len = 0.16 + 0.75 * k, o = ctx.createOscillator(), m = ctx.createOscillator(), a = ctx.createGain(), d = ctx.createGain(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(72 + 60 * (1 - k), t); o.frequency.linearRampToValueAtTime(118 + 90 * (1 - k), t + len * 0.3); o.frequency.linearRampToValueAtTime(58, t + len); m.type = "square"; m.frequency.setValueAtTime(33, t); m.frequency.linearRampToValueAtTime(21, t + len); d.gain.value = 0.42; a.gain.value = 0.58; m.connect(d).connect(a.gain);
+    f.type = "lowpass"; f.Q.value = 5; f.frequency.setValueAtTime(420, t); f.frequency.linearRampToValueAtTime(980, t + len * 0.35); f.frequency.linearRampToValueAtTime(300, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.03); g.gain.setValueAtTime(0.5, t + len * 0.7); g.gain.exponentialRampToValueAtTime(0.001, t + len + 0.04); o.connect(a).connect(f).connect(g).connect(master); o.start(t); m.start(t); o.stop(t + len + 0.06); m.stop(t + len + 0.06);
+  },
+  rip() { for (let i = 0; i < 9; i++) burst(1700 + i * 260, 0.05, 0.13 + 0.12 * Math.sin(i * 0.35), 0, "bandpass", 0, i * 0.042); },
+  stamp() { thump(120, 48, 0.14, 0.8, 0); burst(700, 0.05, 0.3, 0, "lowpass"); },
+  /** One note of a small scale, for things that come one after another. */
+  note(i, vol = 0.2) { const f = 392 * 2 ** ([0, 2, 4, 7, 9, 12, 14, 16, 19, 21][i % 10] / 12); thump(f, f, 0.2, vol, 0); thump(f * 2, f * 2, 0.1, vol * 0.3, 0); },
   tick(f = 900) { thump(f, f * 0.8, 0.035, 0.12, 0); },
 
   /** The beat: a soft kick on every quarter, a hat between. */

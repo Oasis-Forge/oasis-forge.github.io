@@ -95,6 +95,70 @@
       </div>
       <p class="stays">This little maker runs in your browser. Nothing is uploaded, and nothing is kept when you close the page.</p>
     </section>
+    <section class="feed" id="feed" aria-labelledby="feed-title">
+      <header class="top">
+        <p class="lead" id="feed-title">That was one photo</p>
+        <h2 class="say">Feed it anything.</h2>
+        <p class="tip" aria-live="polite">Tap something, or throw it in his mouth.</p>
+      </header>
+      <div class="table">
+        <canvas class="vinyl" aria-hidden="true"></canvas>
+        <button class="oof" type="button" aria-label="Oof, the red one. He is hungry."><img src="assets/stickers/oof.webp" alt="" width="400" height="400" loading="lazy"></button>
+        <button class="food" type="button" data-food="photo" data-r="-5"><span class="plate"><img src="assets/feed/photo.webp" alt="" width="400" height="400" loading="lazy"></span><b>Any photo</b><small>Cut out for you</small></button>
+        <button class="food" type="button" data-food="video" data-r="4"><span class="plate"><img src="assets/feed/video.webp" alt="" width="400" height="400" loading="lazy"></span><b>A video</b><small>A few seconds are enough</small></button>
+        <button class="food" type="button" data-food="selfie" data-r="-3"><span class="plate"><img src="assets/feed/selfie.webp" alt="" width="400" height="400" loading="lazy"></span><b>A selfie</b><small>Still, or moving</small></button>
+        <button class="food" type="button" data-food="words" data-r="5"><span class="plate"><img src="assets/feed/words.webp" alt="" width="400" height="400" loading="lazy"></span><b>Just words</b><small>In any mood</small></button>
+        <button class="food" type="button" data-food="photos" data-r="-4"><span class="plate"><img src="assets/feed/photos.webp" alt="" width="400" height="400" loading="lazy"></span><b>Lots of photos</b><small>All at once</small></button>
+        <button class="food" type="button" data-food="old" data-r="6"><span class="plate"><img src="assets/feed/old.webp" alt="" width="400" height="400" loading="lazy"></span><b>Old stickers</b><small>From WhatsApp, on Android</small></button>
+      </div>
+      <p class="after js"><button class="big hungry" type="button" hidden>He's hungry again</button></p>
+      <p class="fine">A pack from photos takes 3 at a time, or up to 30 with Stickerio Plus.</p>
+    </section>
+
+    <section class="dress" id="dress" aria-labelledby="dress-title">
+      <div class="room">
+        <header class="top">
+          <p class="lead" id="dress-title">It's a sticker now</p>
+          <h2 class="say">Now go too far.</h2>
+          <p class="tip" aria-live="polite">Frames, outlines, words, extras, moves. Or all of it at once.</p>
+        </header>
+        <div class="mirror"><canvas class="vinyl" aria-hidden="true"></canvas><button class="doll" type="button" aria-label="Play the sticker"><img src="assets/stickers/cat.webp" alt="" width="400" height="400" loading="lazy"></button></div>
+        <div class="closet js">
+          <button class="big wild" type="button">Surprise me</button>
+          <div class="cast" role="group" aria-label="Which sticker"><button type="button" data-who="own" aria-label="Yours" hidden><img alt="" width="400" height="400"></button><button type="button" data-who="cat" aria-label="The cat"><img src="assets/stickers/cat.webp" alt="" width="400" height="400" loading="lazy"></button><button type="button" data-who="dog" aria-label="The dog"><img src="assets/stickers/dog.webp" alt="" width="400" height="400" loading="lazy"></button><button type="button" data-who="duck" aria-label="The duck"><img src="assets/feed/duck.webp" alt="" width="400" height="400" loading="lazy"></button><button type="button" data-who="me" aria-label="The selfie"><img src="assets/feed/me.webp" alt="" width="400" height="400" loading="lazy"></button><button type="button" data-who="donut" aria-label="The donut"><img src="assets/feed/donut.webp" alt="" width="400" height="400" loading="lazy"></button><button type="button" data-who="cactus" aria-label="The cactus"><img src="assets/feed/cactus.webp" alt="" width="400" height="400" loading="lazy"></button></div>
+          <div class="tabs" role="group" aria-label="What to put on it"><button type="button" data-tab="frames" aria-pressed="true">Frames</button><button type="button" data-tab="edge" aria-pressed="false">Edge</button><button type="button" data-tab="words" aria-pressed="false">Words</button><button type="button" data-tab="extras" aria-pressed="false">Extras</button><button type="button" data-tab="moves" aria-pressed="false">Moves</button></div>
+          <div class="shelf">
+            <div class="thumbs" data-tray="frames"><button type="button" data-frame="polaroid"><img src="assets/dress/polaroid.webp" alt="" width="448" height="448" loading="lazy"><span>Polaroid</span></button><button type="button" data-frame="film"><img src="assets/dress/film.webp" alt="" width="448" height="448" loading="lazy"><span>Film</span></button><button type="button" data-frame="comic"><img src="assets/dress/comic.webp" alt="" width="448" height="448" loading="lazy"><span>Comic</span></button><button type="button" data-frame="hearts"><img src="assets/dress/hearts.webp" alt="" width="448" height="448" loading="lazy"><span>Hearts</span></button><button type="button" data-frame="burst"><img src="assets/dress/burst.webp" alt="" width="448" height="448" loading="lazy"><span>Burst</span></button><button type="button" data-frame="gradient"><img src="assets/dress/gradient.webp" alt="" width="448" height="448" loading="lazy"><span>Gradient</span></button><button type="button" data-frame="birthday"><img src="assets/dress/birthday.webp" alt="" width="448" height="448" loading="lazy"><span>Birthday</span></button><button type="button" data-frame="ramadan"><img src="assets/dress/ramadan.webp" alt="" width="448" height="448" loading="lazy"><span>Ramadan</span></button><button type="button" data-frame="eid"><img src="assets/dress/eid.webp" alt="" width="448" height="448" loading="lazy"><span>Eid</span></button><button type="button" data-frame="diwali"><img src="assets/dress/diwali.webp" alt="" width="448" height="448" loading="lazy"><span>Diwali</span></button><button type="button" data-frame="christmas"><img src="assets/dress/christmas.webp" alt="" width="448" height="448" loading="lazy"><span>Christmas</span></button><button type="button" data-frame="newyear"><img src="assets/dress/newyear.webp" alt="" width="448" height="448" loading="lazy"><span>New Year</span></button><button type="button" data-frame="goal"><img src="assets/dress/goal.webp" alt="" width="448" height="448" loading="lazy"><span>Goal</span></button></div>
+            <div class="chips edge" data-tray="edge" hidden><button type="button" data-line="black" style="--c:#1b1a17"><i></i>Black</button><button type="button" data-line="coral" style="--c:#ff6b4a"><i></i>Coral</button><button type="button" data-line="teal" style="--c:#1f6f8b"><i></i>Teal</button><button type="button" data-line="amber" style="--c:#f2ad2e"><i></i>Amber</button><button type="button" data-line="neon" style="--c:#ff3fa4"><i></i>Neon</button><button type="button" data-line="fry" style="--c:#a5521a"><i></i>Deep-fry</button></div>
+            <div class="letters" data-tray="words" hidden><form class="sayform"><label for="saying">What it says</label><input id="saying" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Type something"><button class="another" type="button">Give me one</button></form><div class="chips styles"><button type="button" data-style="comic">Comic</button><button type="button" data-style="bubble">Bubble</button><button type="button" data-style="neon">Neon</button><button type="button" data-style="retro">Retro</button><button type="button" data-style="gold">Gold</button><button type="button" data-style="rainbow">Rainbow</button><button type="button" data-style="ink">Ink</button><button type="button" data-style="candy">Candy</button></div></div>
+            <div class="thumbs parts" data-tray="extras" hidden><button type="button" data-part="crown" aria-label="Crown"><img src="assets/dress/crown.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="tophat" aria-label="Top hat"><img src="assets/dress/tophat.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="party" aria-label="Party hat"><img src="assets/dress/party.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="shades" aria-label="Shades"><img src="assets/dress/shades.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="stache" aria-label="Moustache"><img src="assets/dress/stache.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="tear" aria-label="Tear"><img src="assets/dress/tear.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="anger" aria-label="Anger"><img src="assets/dress/anger.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="love" aria-label="Hearts"><img src="assets/dress/love.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="fire" aria-label="Fire"><img src="assets/dress/fire.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="star" aria-label="Star"><img src="assets/dress/star.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="spark" aria-label="Sparkle"><img src="assets/dress/spark.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="note" aria-label="Tune"><img src="assets/dress/note.webp" alt="" width="256" height="256" loading="lazy"></button><button type="button" data-part="bang" aria-label="Shock"><img src="assets/dress/bang.webp" alt="" width="256" height="256" loading="lazy"></button></div>
+            <div class="chips amber" data-tray="moves" hidden><button type="button" data-act="spin">Spin</button><button type="button" data-act="bounce">Bounce</button><button type="button" data-act="wave">Wave</button><button type="button" data-act="float">Float</button><button type="button" data-act="shake">Shake</button><button type="button" data-act="jelly">Jelly</button><button type="button" data-act="sway">Sway</button><button type="button" data-act="nod">Nod</button><button type="button" data-act="heartbeat">Heartbeat</button><button type="button" data-act="flip">Flip</button></div>
+          </div>
+          <p class="after"><button class="big soft keep" type="button">Keep this one</button><button class="plain strip" type="button">Take it all off</button></p>
+          <p class="fine">All of this is in the app, with more frames, lettering and moves. Extras stay where you drag them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pack" id="pack" data-step="fill" aria-labelledby="pack-title">
+      <header class="top">
+        <p class="lead" id="pack-title">Still and moving ones together</p>
+        <h2 class="say">Fill a pack.</h2>
+        <p class="tip" aria-live="polite">Tap stickers into the pack. Three are enough.</p>
+      </header>
+      <div class="desk">
+        <div class="card"><label for="packname" class="hear">Name of the pack</label><input id="packname" type="text" maxlength="22" autocomplete="off" spellcheck="false" value="Do not open"><ol class="slots" aria-label="In the pack"></ol><p class="many">3 to 30 stickers in a pack</p><span class="stamp" aria-hidden="true">Ready</span></div>
+        <ul class="heap" aria-label="Your stickers"><li><img src="assets/feed/photos.webp" alt="" width="400" height="400" loading="lazy"></li></ul>
+        <div class="does js"><button class="big fill" type="button">Fill it for me</button><button class="big send" type="button" disabled>Add to WhatsApp</button><button class="big soft plane" type="button" disabled>Send it as a file</button><button class="big soft tear" type="button" disabled>Tear it in two</button></div>
+      </div>
+      <div class="group" hidden>
+        <p class="room-name"><span class="faces" aria-hidden="true"><img src="assets/stickers/star.webp" alt="" width="400" height="400" loading="lazy"><img src="assets/stickers/cloud.webp" alt="" width="400" height="400" loading="lazy"><img src="assets/stickers/sun.webp" alt="" width="400" height="400" loading="lazy"></span><b>The group</b><button class="plain back" type="button">Back to the pack</button></p>
+        <ol class="log" aria-live="polite" aria-label="The group's messages"></ol>
+        <p class="packed"></p>
+        <ul class="tray" aria-label="Your pack"></ul>
+      </div>
+      <p class="fine">The group is made up. In the app, that button puts your pack in WhatsApp. Sticker sounds depend on your WhatsApp version. Stickerio is not made by or connected with WhatsApp.</p>
+    </section>
   </main>
 </body>
 </html>

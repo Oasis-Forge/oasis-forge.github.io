@@ -193,6 +193,12 @@ export class Vinyl {
     gl.generateMipmap(gl.TEXTURE_2D);
     return t;
   }
+  /** The same texture with a new picture on it, for stickers that move. */
+  refresh(t, source) {
+    const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D);
+  }
   drop(...list) { for (const t of list) if (t) this.gl.deleteTexture(t); }
   size(w, h) {
     const d = Math.min(window.devicePixelRatio || 1, 2);
