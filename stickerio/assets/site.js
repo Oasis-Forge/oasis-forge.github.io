@@ -32,7 +32,7 @@ sheet.onloop = (slots) => slots.forEach((s, i) => { const id = [...s].at(-1); ce
 sound.onStep = (step, at) => { sheet.tickStep(step, at); setTimeout(() => { if (sound.beating) cells.forEach((c, i) => c.classList.toggle("now", i === step % 32)); }, Math.max(0, (at - sound.now()) * 1000)); };
 
 // keys: 1 to 0 for the ten, Q to Y for the ones you made
-const KEYS = ["oof", "burger", "yay", "sun", "phone", "cat", "nope", "pug", "record", "joker"], OWN = ["KeyQ", "KeyW", "KeyE", "KeyR", "KeyT", "KeyY"];
+const KEYS = ["oof", "rice", "yay", "laugh", "sneeze", "cat", "nope", "pug", "hat", "joker"], OWN = ["KeyQ", "KeyW", "KeyE", "KeyR", "KeyT", "KeyY"];
 addEventListener("keydown", (e) => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   const d = e.code.match(/^(?:Digit|Numpad)(\d)$/), s = d ? sheet.by[KEYS[(+d[1] + 9) % 10]] : OWN.includes(e.code) ? sheet.list.filter((x) => x.made)[OWN.indexOf(e.code)] : null; if (!s || !sheet.seen) return;

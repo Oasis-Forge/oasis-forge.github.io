@@ -4,8 +4,8 @@ import { sound } from "./sound.js";
 import { calm } from "./sheet.js";
 
 const HEAP = [
-  ["oof", "stickers/oof.webp", "Oof", "air_horn", 1, "shake"], ["please", "clip", "Begging cat, a moving one", "cat_meow", 1.12, null], ["llama", "feed/llama.webp", "Llama", "aww", 1, "nod"], ["yay", "stickers/yay.webp", "YAY!", "ta_da", 1, "bounce"], ["pug", "stickers/pug.webp", "Pug in a blanket", "sad_trombone", 1, "nod"],
-  ["phone", "stickers/phone.webp", "Old telephone", "ring", 1, "shake"], ["sun", "stickers/sun.webp", "Laughing face", "boing", 1, "bounce"], ["me", "feed/mew.webp", "Man having a yawn", "opera", 1, "sway"], ["burger", "stickers/burger.webp", "Burger", "munch", 1, "bounce"], ["joker", "stickers/joker.webp", "The man who points", "rimshot", 1, "beat"],
+  ["oof", "stickers/oof.webp", "Oof", "air_horn", 1, "shake"], ["lol", "clip laugh", "Woman laughing, a moving one", "laugh", 1, "beat"], ["please", "clip", "Begging cat, a moving one", "cat_meow", 1.12, null], ["hat", "stickers/hat.webp", "Smug man in a hat", "evil_laugh", 1, "nod"], ["yay", "stickers/yay.webp", "YAY!", "ta_da", 1, "bounce"], ["pug", "stickers/pug.webp", "Pug in a blanket", "sad_trombone", 1, "nod"],
+  ["rice", "stickers/rice.webp", "Happy man with rice", "munch", 1, "bounce"], ["sneeze", "clip sneeze", "Man sneezing, a moving one", "sneeze", 1, "beat"], ["llama", "feed/llama.webp", "Llama", "aww", 1, "nod"], ["burger", "stickers/burger.webp", "Burger", "munch", 1, "bounce"], ["joker", "stickers/joker.webp", "The man who points", "rimshot", 1, "beat"],
   ["record", "stickers/record.webp", "Record", "groove", 1, "spin"], ["nope", "stickers/nope.webp", "NOPE", "scratch", 1, "shake"], ["gasp", "feed/gasp.webp", "Shocked man", "dun", 1, "beat"], ["cookie", "feed/cookie.webp", "Cookie", "coin", 1, "spin"],
 ];
 const ROOM = 10, LEAST = 3;
@@ -13,9 +13,9 @@ const FRAMES = { shake: [{ transform: "none" }, { transform: "translate(-6%, 2%)
 const LIKE = { jelly: "bounce", wave: "sway", float: "bounce", heartbeat: "beat", flip: "spin" };
 const WHO = { juno: ["Juno", "stickers/pug.webp"], moe: ["Moe", "feed/llama.webp"], pip: ["Pip", "stickers/sun.webp"] };
 // what they say to one sticker, once
-const ABOUT = { oof: ["moe", "my whole bus heard that"], please: ["pip", "ok ok you can have it"], llama: ["juno", "moe is that you"], pug: ["pip", "me at 7 am"], phone: ["moe", "I thought that was mine"], me: ["juno", "somebody get him a coffee"], burger: ["pip", "now I'm hungry"], cookie: ["juno", "one for me please"], record: ["moe", "turn it up"], joker: ["juno", "who, me?"], nope: ["moe", "rude"], gasp: ["pip", "moe reading this chat"], sun: ["moe", "stop laughing"], yay: ["pip", "YAY"] };
+const ABOUT = { oof: ["moe", "my whole bus heard that"], please: ["pip", "ok ok you can have it"], llama: ["juno", "moe is that you"], pug: ["pip", "me at 7 am"], lol: ["pip", "me, reading this chat"], hat: ["moe", "what does he know"], sneeze: ["juno", "bless you"], rice: ["pip", "now I'm hungry"], burger: ["moe", "is it lunch yet"], cookie: ["juno", "one for me please"], record: ["moe", "turn it up"], joker: ["juno", "who, me?"], nope: ["moe", "rude"], gasp: ["pip", "moe reading this chat"], yay: ["pip", "YAY"] };
 // and how it goes on: a line, a sticker sent back, or a note from the chat
-const STORY = [["juno", "wait. they make NOISE?"], ["moe", "I'm in a meeting"], ["pip", "@again", "again again again"], ["moe", "I AM IN A MEETING"], ["pip", "*sun"], ["", "Moe muted the group"], ["juno", "he'll be back"], ["", "Moe left the group"], ["pip", "worth it"], ["", "Juno added Moe"], ["moe", "ok fine. how do I get these"], ["juno", "*joker"], ["", "Pip renamed the group “Moe's meeting”"], ["moe", "*gasp"]];
+const STORY = [["juno", "wait. they make NOISE?"], ["moe", "I'm in a meeting"], ["pip", "@again", "again again again"], ["moe", "I AM IN A MEETING"], ["pip", "*lol"], ["", "Moe muted the group"], ["juno", "he'll be back"], ["", "Moe left the group"], ["pip", "worth it"], ["", "Juno added Moe"], ["moe", "ok fine. how do I get these"], ["juno", "*joker"], ["", "Pip renamed the group “Moe's meeting”"], ["moe", "*gasp"]];
 const el = (tag, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
 export class Pack {
@@ -27,7 +27,7 @@ export class Pack {
   }
   /** One more sticker for the heap. */
   put(x) {
-    const li = el("li"), b = el("button", "piece"); b.type = "button"; b.setAttribute("aria-label", `${x.name}: put it in the pack`); if (x.src === "clip") { b.append(el("i", "clip")); picture("feed/dance.webp").catch(() => {}); } else { const i = new Image(400, 400); i.alt = ""; i.src = x.img ? x.img.toDataURL() : new URL(x.src, import.meta.url); b.append(i); }
+    const li = el("li"), b = el("button", "piece"); b.type = "button"; b.setAttribute("aria-label", `${x.name}: put it in the pack`); if (x.src?.startsWith("clip")) { b.append(el("i", x.src)); picture({ clip: "feed/dance.webp", "clip laugh": "stickers/laugh_film.webp", "clip sneeze": "stickers/sneeze_film.webp" }[x.src]).catch(() => {}); } else { const i = new Image(400, 400); i.alt = ""; i.src = x.img ? x.img.toDataURL() : new URL(x.src, import.meta.url); b.append(i); }
     x.b = b; x.li = li; const n = this.items.length; li.style.setProperty("--r", `${[-9, 6, -4, 10, -7, 4, 11, -5, 8, -10][n % 10]}deg`); li.style.setProperty("--d", `${[2, -5, 6, -2, 4, -6, 3][n % 7]}px`); li.append(b); this.heap.append(li); this.items.push(x); b.addEventListener("click", () => { sound.wake(); if (x.slot === undefined) this.add(x); else this.out(x); }); return x;
   }
   fromPage(x) { const n = this.items.filter((i) => i.own).length, p = this.put({ id: "own" + n, own: true, img: x.img, name: `Yours: ${x.name}`, snd: x.snd, buf: x.buf, rate: x.rate || 1, act: FRAMES[x.move] ? x.move : LIKE[x.move] || "bounce" }); this.heap.prepend(p.li); p.li.classList.add("yours"); this.count(); }

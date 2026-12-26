@@ -2,6 +2,7 @@
 import { Vinyl } from "./vinyl.js";
 import { bit, shadeOf } from "./bake.js";
 import { sound, STEP } from "./sound.js";
+import { Film, PLAY, CHOO } from "./films.js";
 
 export const calm = matchMedia("(prefers-reduced-motion: reduce)");
 export const TAU = Math.PI * 2, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t;
@@ -10,13 +11,13 @@ export const teal = () => (matchMedia("(prefers-color-scheme: dark)").matches ? 
 
 // its sound, what comes on the next taps, how long the loud face stays, and the colour of its light in the loop
 const CAST = {
-  oof: { snd: "air_horn", face: 1.15, act: 1.1, tint: "#FF6B4A" }, sun: { snd: "boing", more: ["slide"], face: 0.95, act: 1, tint: "#F3C14E" },
+  oof: { snd: "air_horn", face: 1.15, act: 1.1, tint: "#FF6B4A" }, laugh: { snd: "laugh", face: 1.95, act: 1.95, gloss: 0.25, tint: "#8E5A3C" },
   yay: { snd: "ta_da", more: ["cheer"], act: 0.9, tint: "#1F6F8B" }, nope: { snd: "scratch", more: ["buzzer"], act: 0.75, tint: "#B48BE0" },
-  cat: { snd: "cat_meow", more: ["opera", "laugh"], face: 1, act: 1, gloss: 0.3, tint: "#C08A4E" }, joker: { snd: "rimshot", more: ["evil_laugh"], face: 1.3, act: 1.3, gloss: 0.2, tint: "#C79A2F" },
-  burger: { snd: "munch", face: 1.9, act: 1, gloss: 0.4, tint: "#E07B39" }, phone: { snd: "ring", face: 0.95, act: 0.95, gloss: 0.3, tint: "#7FAE35" },
-  record: { snd: "groove", face: 2.1, act: 2.133, gloss: 0.5, grid: 4, tint: "#E5533D" }, pug: { snd: "dun", more: ["sad_trombone"], act: 1.7, gloss: 0.2, tint: "#A98C84" },
+  cat: { snd: "cat_meow", more: ["opera", "laugh"], face: 1, act: 1, gloss: 0.3, tint: "#C08A4E" }, joker: { snd: "rimshot", more: ["crowd_gasp"], face: 1.3, act: 1.3, gloss: 0.2, tint: "#C79A2F" },
+  rice: { snd: "munch", more: ["cheer"], act: 1.1, gloss: 0.25, tint: "#8C7F86" }, sneeze: { snd: "sneeze", face: 1.45, act: 1.45, gloss: 0.25, tint: "#C9A66B" },
+  hat: { snd: "evil_laugh", more: ["munch"], face: 2.45, act: 2.45, gloss: 0.25, tint: "#3D3A40" }, pug: { snd: "dun", more: ["sad_trombone"], act: 1.7, gloss: 0.2, tint: "#A98C84" },
 };
-const POSES = { oof: ["loud", "sleep"], pug: ["hm", "loud"], yay: [], nope: [] };
+const POSES = { oof: ["loud", "sleep"], pug: ["hm", "loud"], yay: [], nope: [], rice: [] };
 
 /** The four movements of the maker, [t] in seconds; numbers are parts of the sticker's half size. */
 export function motionPose(kind, t) {
@@ -60,15 +61,17 @@ export class Sheet {
     this.ready = true;
     if (g) this.root.classList.add("gl");
     // the other faces, sounds and small flying things come after the first picture
-    this.faces((s, p) => p === "loud" && s.id !== "pug"); this.later = () => { this.later = null; this.faces((s, p) => p !== "loud" || s.id === "pug"); }; setTimeout(() => this.later?.(), 9000);
+    this.faces((s, p) => p === "loud" && s.id !== "pug"); this.films(["laugh"]); this.later = () => { this.later = null; this.films(["hat", "sneeze"]); this.faces((s, p) => p !== "loud" || s.id === "pug"); }; setTimeout(() => this.later?.(), 9000);
     for (const s of this.list) sound.load(s.part.snd);
-    if (g) setTimeout(() => { const f = (k, c) => { const b = bit(k, c); return { tex: g.texture(b.tex), nrm: g.texture(b.nrm, false) }; }; this.bit = { crumb: f("puff", "#D59A55"), leaf: f("puff", "#8FBF4D"), z: f("z", "#6B665E"), a: f("strip", "#FFC93C"), b: f("strip", "#FF4F79"), c: f("strip", "#8ED6F8"), d: f("strip", "#9BD08A") }; }, 350);
+    if (g) setTimeout(() => { const f = (k, c) => { const b = bit(k, c); return { tex: g.texture(b.tex), nrm: g.texture(b.nrm, false) }; }; this.bit = { grain: f("puff", "#FFFDF6"), drop: f("puff", "#BFE3EE"), z: f("z", "#6B665E"), a: f("strip", "#FFC93C"), b: f("strip", "#FF4F79"), c: f("strip", "#8ED6F8"), d: f("strip", "#9BD08A") }; }, 350);
     if (calm.matches || !g) { this.draw(); return; }
     // they slap down one after another
     this.list.forEach((s, i) => { s.z = 0.7 + i * 0.34; s.vz = -5.5; s.alpha = 0; s.quiet = true; });
     this.go(); setTimeout(() => { for (const s of this.list) if (s.alpha < 1 && !s.made) { s.alpha = 1; s.z = 0; s.vz = 0; } this.go(); }, 1700);
   }
 
+  /** The ones that move: they were real films once. */
+  films(ids) { if (this.gl && !calm.matches) for (const s of ids.map((id) => this.by[id])) image(new URL(`stickers/${s.id}_film.webp`, import.meta.url)).then((i) => { s.film = new Film(i, this.gl); this.go(); }).catch(() => {}); }
   faces(which) { for (const s of this.list) for (const p of POSES[s.id] || ["loud"]) if (which(s, p)) image(new URL(`stickers/${s.id}_${p}.webp`, import.meta.url)).then((i) => { s.looks[p] = this.gl ? { tex: this.gl.texture(i), shade: s.looks.calm.shade } : { src: i.src }; }).catch(() => {}); }
 
   /** Where everything lies; the places come from the style sheet, so they are the same without this script. */
@@ -142,7 +145,7 @@ export class Sheet {
     const g = how.at !== undefined ? { at: how.at } : sound.onGrid(s.part.grid), wait = g.at ? Math.max(0, (g.at - sound.now()) * 1000) : 0, k = how.gain ?? 1;
     if (this.looping && sound.beating && !how.loop && !how.bump) { this.slots[g.step % 32].add(s.id); s.justAt = g.step; this.onloop?.(this.slots); }
     // on its own a sticker has more to say; on the beat it stays one instrument
-    const all = [s.part.snd, ...(s.part.more || [])], b = s.made ? s.made.buf : all[sound.beating || how.bump ? 0 : s.turn++ % all.length];
+    const all = [s.part.snd, ...(s.part.more || [])], b = s.made ? s.made.buf : all[sound.beating || how.bump ? 0 : s.turn++ % all.length]; s.said = b;
     sound.play(b, { at: g.at, key: s.id, pan: this.pan(s), rate: 2 ** ((s.part.semi || 0) / 12), gain: (s.part.gain || 1) * k, stop: how.stop || 0 }).then((d) => { if (b === "opera" && k > 0.7 && s.act > 0) { s.len = Math.min(d, 2.2); s.face = s.act + s.len * 0.85; } });
     if (wait > 12) { s.sq = Math.max(s.sq, 0.35); setTimeout(() => this.react(s, from, k), wait); } else this.react(s, from, k);
     this.go();
@@ -151,10 +154,12 @@ export class Sheet {
     const t = this.clock(), c = s.part; s.act = t; s.len = c.act || 1; s.actK = k; s.face = t + (c.face || 0) * (k < 0.7 ? 0.45 : 1); s.vsq += 9 * k; s.from = from;
     this.waves.push({ s, t, k: mix(0.8, 1.08, k) }); this.onhit?.(s, k);
     if (calm.matches) { this.go(); return; }
-    const near = (r, push) => { for (const o of this.list) if (o !== s && !o.held) { const dx = o.x - s.x, dy = o.y - s.y, d = Math.hypot(dx, dy) || 1; if (d < r) { const p = (1 - d / r) * push; o.vx += dx / d * p; o.vy += dy / d * p; o.vsq += 5 * (1 - d / r); if (o.z <= 0) { o.z = 0.01; o.vz = 1.1 * (1 - d / r); } o.quiet = true; } } };
+    const near = (r, push) => { for (const o of this.list) if (o !== s && !o.held) { const dx = o.x - s.x, dy = o.y - s.y, d = Math.hypot(dx, dy) || 1; if (d < r) { const p = (1 - d / r) * push; o.vx += dx / d * p; o.vy += dy / d * p; o.vsq += 5 * (1 - d / r); if (o.z <= 0) { o.z = 0.01; o.vz = 1.1 * (1 - d / r); } o.quiet = o.moved = true; } } };
     const n = k < 0.7 ? 0.4 : 1;
     if (s.id === "oof" && k > 0.7) near(this.u * 5, sound.beating ? 130 : 330);
-    if (s.id === "burger") { this.spray("crumb", s, 7 * n, { up: 330, grav: 900, spread: 2.6, size: 0.15, life: 0.9 }); this.spray("leaf", s, 3 * n, { up: 300, grav: 700, spread: 2.2, size: 0.17, life: 1 }); }
+    if (s.id === "rice") this.spray("grain", s, 11 * n, { up: 360, grav: 900, spread: 2.6, size: 0.1, life: 0.95 });
+    // the others are in the way
+    if (s.id === "sneeze") { clearTimeout(s.choo); s.choo = setTimeout(() => { this.spray("drop", s, 9 * n, { up: 420, grav: 500, spread: 3.4, size: 0.12, life: 0.7 }); if (k > 0.7) near(this.u * 5, sound.beating ? 110 : 420); this.go(); }, CHOO * 1000); }
     if (s.id === "yay") for (const q of "abcd") this.spray(q, s, 5 * n, { up: 520, grav: 900, spread: 1.7, size: 0.26, life: 1.35 });
     if (s.id === "nope" && from && !how_beat()) { const dx = s.x - from.x || 1; s.vx += Math.sign(dx) * 260 * n; }
     s.still = 0;
@@ -196,6 +201,8 @@ export class Sheet {
     const quiet = (performance.now() - this.last) / 1000, o = this.by.oof;
     if (!calm.matches && !sound.beating && quiet > 13 && !o.asleep && !o.held && this.touched !== null) { o.asleep = true; o.look = "sleep"; o.nextZ = t; }
     if (o.asleep && t > o.nextZ) { o.nextZ = t + 1.35; if (this.bit) this.bits.push({ look: this.bit.z, x: o.x + o.rx * 0.5, y: o.y - o.ry * 0.62, vx: 16, vy: -34, rot: -0.2, vr: 0.12, age: 0, life: 2.3, size: this.u * 0.3, grav: 0, drag: 0.1, flat: false, grow: true }); }
+    // nobody does anything: one of the people starts by themselves, without a sound
+    if (!calm.matches && !sound.beating && quiet > 4.5 && t > (this.nextShow || 0)) { const F = this.list.filter((s) => s.film && !s.held), s = F[(this.shows = (this.shows ?? -1) + 1) % (F.length || 1)]; this.nextShow = t + 4.6; if (s) { s.act = t; s.len = s.part.act; s.actK = 0.5; s.said = ""; s.face = t + s.part.face; } }
     this.draw(t);
     if (busy || this.bits.length || this.waves.length || sound.beating || o.asleep || quiet < 14) this.go();
   }
@@ -270,20 +277,19 @@ export class Sheet {
       const e = 1 - a / len, k = s.actK * e, S = Math.sin;
       if (s.id === "oof") { const b = Math.min(1, a * 14) * Math.min(1, e * 2.2) * s.actK; p.half *= 1 + 0.24 * b; p.rot += 0.045 * b * S(a * 178); p.x += u * 0.035 * b * S(a * 211); p.y += u * 0.035 * b * S(a * 167); }
       else if (s.id === "cat") { p.half *= 1 + 0.14 * Math.min(1, a * 9) * Math.min(1, e * 4) * s.actK; p.y -= u * 0.06 * k * Math.abs(S(a * 12)); p.rot += 0.09 * k * S(a * 6); p.sy *= 1 + 0.035 * k * S(a * 37); }
-      else if (s.id === "sun") { const n = 3.2, q = (a / len) * n % 1, i = Math.floor(a / len * n), h = 0.75 ** (i * 1.6) * 4 * q * (1 - q) * s.actK; p.y -= u * 1.15 * h; p.z += 0.9 * h; const sq = Math.max(0, 1 - h * 6) * e; p.sx += 0.16 * sq; p.sy -= 0.18 * sq; p.rot += 0.28 * S(a * 9) * e; }
+      else if (s.id === "laugh") { const b = Math.min(1, a * 9) * Math.min(1, e * 5) * s.actK; p.half *= 1 + 0.2 * b; p.z += 0.35 * b; p.y -= u * 0.1 * b * Math.abs(S(a * 17)); p.rot += 0.05 * b * S(a * 7.5); }
+      else if (s.id === "hat") { const b = Math.min(1, a * 7) * Math.min(1, e * 6) * s.actK, h = s.said === "munch" ? 0 : Math.max(0, Math.min(1, (a - 0.42) * 7)); p.half *= 1 + (0.1 + 0.2 * h) * b; p.z += 0.45 * h * b; p.y -= u * 0.08 * h * b * Math.abs(S(a * 15)); p.rot += (h ? 0.05 * h * S(a * 15) : 0.03 * S(a * 11)) * b; }
+      else if (s.id === "sneeze") { const w = Math.min(1, a / CHOO), c = Math.max(0, a - CHOO), b = a < CHOO ? 0 : Math.exp(-c * 4.2) * s.actK; if (a < CHOO) { p.sy += 0.09 * w * s.actK; p.sx -= 0.04 * w * s.actK; p.rot += (0.13 * w + 0.02 * S(a * 90) * w * w) * s.actK; p.y -= u * 0.1 * w * s.actK; } p.half *= 1 + 0.32 * b; p.rot -= 0.3 * b; p.y += u * 0.2 * b; p.x -= u * 0.16 * b; p.z += 0.6 * b; p.x += u * 0.05 * b * S(a * 150); }
       else if (s.id === "joker") { const q = Math.max(0, Math.min(1, (a - 0.38) * 16)) * Math.min(1, e * 3) * s.actK; p.half *= 1 + s.actK * (0.09 * th(0.03) + 0.09 * th(0.2)) + 0.46 * q; p.z += 0.7 * q; p.rot += (0.06 * th(0.03) - 0.06 * th(0.2)) * s.actK - 0.05 * q; p.y -= u * 0.12 * q; }
-      else if (s.id === "burger") { const b = (th(0.03, 0.06) + th(0.29, 0.06) + th(0.52, 0.06) + th(0.75, 0.06)) * s.actK; p.sy -= 0.2 * b; p.sx += 0.1 * b; p.rot += 0.05 * (th(0.03) - th(0.29) + th(0.52) - th(0.75)) * s.actK; }
-      else if (s.id === "phone") { const b = Math.min(1, e * 5) * s.actK; p.rot += 0.09 * b * S(a * 71); p.x += u * 0.05 * b * S(a * 142); p.y -= u * 0.16 * b * Math.abs(S(a * 35)); }
+      else if (s.id === "rice") { const b = (th(0.03, 0.06) + th(0.29, 0.06) + th(0.52, 0.06) + th(0.75, 0.06)) * s.actK; p.sy -= 0.13 * b; p.sx += 0.07 * b; p.y += u * 0.08 * b; p.rot += 0.05 * (th(0.03) - th(0.29) + th(0.52) - th(0.75)) * s.actK; }
       else if (s.id === "yay") { p.wob = 0.2 * k; p.wdir = 0; p.wph = -a * 17; p.y -= u * 0.5 * Math.abs(S(a * 9.5)) * k; p.half *= 1 + 0.1 * k; }
       else if (s.id === "nope") { p.x += u * 0.24 * k * S(a * 31); p.rot += 0.12 * k * S(a * 31 + 0.7); p.ty += 0.4 * k * S(a * 31); }
-      else if (s.id === "record") { p.half *= 1 + 0.05 * s.actK * Math.min(1, e * 5); if (!sound.beating) p.rot += TAU * Math.min(1, a / 2.133); }
       else if (s.id === "pug") { const w = (x) => Math.max(0, Math.min(1, (a - x) * 18)), b = Math.min(1, e * 5) * s.actK, j = th(0.02, 0.09) + th(0.32, 0.09) + 1.4 * th(0.66, 0.14); p.half *= 1 + b * (0.1 * w(0) + 0.12 * w(0.3) + 0.24 * w(0.62)); p.x += u * 0.06 * b * j * S(a * 170); p.z += 0.5 * b * w(0.62); }
     }
     if (s.made?.motion && (a < 3 || sound.beating) && !s.held) { const m = motionPose(s.made.motion, a < 3 ? Math.max(0, a) : t), k = sound.beating ? 1 : Math.min(1, (3 - a) * 3); p.x += (m.dx || 0) * s.half * k; p.y += (m.dy || 0) * s.half * k; p.rot += (m.rot || 0) * (s.made.motion === "spin" ? 1 : k); p.z += (m.z || 0) * k; p.sx *= 1 + ((m.sx || 1) - 1) * k; p.sy *= 1 + ((m.sy || 1) - 1) * k; p.half *= m.k || 1; if (m.wob) { p.wob = m.wob * k; p.wdir = m.wdir; p.wph = m.wph; } p.curl += (m.curl || 0) * k; }
     if (s.asleep) { const b = Math.sin(t * 1.9); p.sx += 0.022 * b; p.sy += 0.03 * b; p.rot += 0.05; }
     if (s.shake && t - s.shake < 0.7) p.x += u * 0.07 * Math.sin(t * 70) * (1 - (t - s.shake) / 0.7);
     if (s.flip && t - s.flip < 0.5) { const q = (t - s.flip) / 0.5; p.half *= 1 + 0.42 * Math.sin(Math.PI * q); p.z += 0.6 * Math.sin(Math.PI * q); }
-    if (s.id === "record" && sound.beating && !s.held) p.rot += TAU * ((sound.beatNo() % 4) + sound.phase()) / 4;
     if (s.stare && t - s.stare < 1.5) { const g = this.by.pug, q = Math.sin(Math.PI * (t - s.stare) / 1.5), d = Math.hypot(g.x - s.x, g.y - s.y) || 1; p.x += (g.x - s.x) / d * u * 0.24 * q; p.y += (g.y - s.y) / d * u * 0.24 * q; p.ty += (g.x - s.x) / d * 0.4 * q; p.tx += (g.y - s.y) / d * -0.4 * q; }
     return p;
   }
@@ -291,11 +297,12 @@ export class Sheet {
     const g = this.gl, L = [...this.list].sort((a, b) => (a.held ? 1e9 : a.zi) - (b.held ? 1e9 : b.zi)); g?.clear();
     const col = teal();
     for (const s of L) {
-      const p = this.pose(s, t), face = t < s.face && s.looks.loud && (s.id !== "phone" || calm.matches || (t * 9) % 1 < 0.55) ? "loud" : s.look; let look = s.looks[face] || s.looks.calm;
+      const p = this.pose(s, t), face = t < s.face && s.looks.loud ? "loud" : s.look; let look = s.looks[face] || s.looks.calm;
       s.el.style.transform = `translate3d(${(p.x - s.home.x).toFixed(1)}px, ${(p.y - s.home.y).toFixed(1)}px, 0) rotate(${(g ? s.rot : p.rot).toFixed(3)}rad)${g ? "" : ` scale(${(p.sx * p.half / s.half).toFixed(3)}, ${(p.sy * p.half / s.half).toFixed(3)})`}`; if (s.seenAs !== p.alpha) s.el.style.opacity = s.seenAs = p.alpha; s.el.style.zIndex = s.held ? 999 : 1 + L.indexOf(s);
       if (!g) { const im = s.el.querySelector("img"), src = look?.src || im.dataset.calm || (im.dataset.calm = im.src); if (im.src !== src) im.src = src; continue; }
       if (!look || p.alpha <= 0) continue;
       for (const w of this.waves) if (w.s === s) g.arcs(p.x, p.y, Math.max(s.rx, s.ry * 0.8) * 1.12 * w.k, s.rot * 0.4, (t - w.t) / 0.95, col);
+      if (face === "loud" && s.film && !calm.matches) { g.sticker(s.film.show(PLAY[s.id](Math.max(0, t - s.act), s.said)), p); continue; }
       g.sticker({ tex: look.tex, shade: look.shade, nrm: s.nrm }, p);
     }
     if (g) for (const b of this.bits) { const q = b.age / b.life; g.sticker(b.look, { x: b.x, y: b.y, half: b.size * (b.grow ? 0.6 + q : Math.min(1, b.age * 14)), rot: b.rot, alpha: Math.min(1, (1 - q) * 3), gloss: 0.6, ty: b.flat ? 0 : b.rot * 1.7 }, true); }

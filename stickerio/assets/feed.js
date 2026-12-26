@@ -4,13 +4,14 @@ import { sound } from "./sound.js";
 import { calm, clamp, mix, TAU } from "./sheet.js";
 import { styled, STYLES } from "./words.js";
 import { bake, canvas } from "./bake.js";
+import { Film, PLAY } from "./films.js";
 
-const CLIP = { n: 12, cols: 4, T: 1.0667 };
+const CLIP = { n: 15, cols: 5, T: 1.25 };
 // what each thing turns into: its stickers, their places round the middle, their sounds
 const OUT = {
   photo: { says: "The llama, cut out for you.", out: [["feed/llama.webp"]], play: () => sound.play("aww", { key: "f1" }) },
-  video: { says: "It moves, and keeps its sound.", out: [["clip"]], play: () => sound.play("cat_meow", { rate: 1.12, key: "f2" }) },
-  selfie: { says: "A selfie from 1783. It moves too.", out: [["me"]], play: () => sound.play("opera", { key: "f3" }) },
+  video: { says: "It moves, and keeps its sound.", out: [["laugh"]], play: () => sound.play("laugh", { key: "f2" }) },
+  selfie: { says: "A selfie from 1901. It moves too.", out: [["hat"]], play: () => sound.play("evil_laugh", { key: "f3" }) },
   words: { says: "In any style. Tap it again.", out: [["words"]], play: (f) => { sound.play("rooster", { key: "f4", rate: 1 + 0.06 * (f.turn % 4) }); } },
   photos: { says: "A whole pack in one go.", out: [["feed/cookie.webp", -0.52, -0.44, 0.6, -0.16], ["stickers/burger.webp", 0.5, -0.42, 0.62, 0.12], ["stickers/record.webp", -0.5, 0.46, 0.56, 0.1], ["feed/gasp.webp", 0.5, 0.48, 0.58, -0.1]], play: () => [0, 1, 2, 3].forEach((i) => setTimeout(() => sound.note(i * 2 + 1), i * 95)) },
   old: { says: "In a pack, and now it honks. On Android.", out: [["stickers/joker.webp"]], play: () => sound.play("air_horn", { key: "f6", gain: 0.8 }) },
@@ -30,7 +31,7 @@ export class Feed {
   }
   async fetch() {
     const S = this.stage, L = (n, nrm) => Promise.all([picture(n), nrm ? picture(nrm) : null]).then(([a, b]) => S.look(a, b)), o = this.oof, faces = ["eyes_dot", "eyes_arc", "eyes_tight", "mouth_smile", "mouth_wide", "mouth_chew1", "mouth_chew2", "mouth_full", "mouth_blow", "mouth_grin"];
-    for (const n of ["aww", "cat_meow", "opera", "rooster", "air_horn", "whoosh", "pop"]) sound.load(n);
+    for (const n of ["aww", "laugh", "evil_laugh", "rooster", "air_horn", "whoosh", "pop"]) sound.load(n);
     o.looks = {}; const jobs = [L("feed/body.webp", "stickers/oof_n.webp").then((l) => { o.body = l; }), ...faces.map((n) => picture(`feed/${n}.webp`).then((i) => { o.looks[n] = S.look(i, null, false); }))];
     for (const f of this.foods) jobs.push(picture(`feed/${f.id}.webp`).then((i) => { f.raw = S.look(i); }));
     await Promise.all(jobs);
@@ -43,8 +44,7 @@ export class Feed {
     const S = this.stage;
     for (const f of this.foods) f.bits = await Promise.all(f.out.map(async ([n, dx = 0, dy = 0, k = 1, r = 0], i) => {
       const b = { dx, dy, k, r, i };
-      if (n === "clip") { const im = await picture("feed/dance.webp"), w = im.naturalWidth / CLIP.cols, c = canvas(w), g = c.getContext("2d"); g.drawImage(im, 0, 0); b.look = S.look(c); b.frame = (i) => { g.clearRect(0, 0, w, w); g.drawImage(im, -(i % CLIP.cols) * w, -Math.floor(i / CLIP.cols) * w); S.gl.refresh(b.look.tex, c); }; }
-      else if (n === "me") { b.look = S.look(await picture("feed/me.webp")); b.two = S.look(await picture("feed/mew.webp")); }
+      if (PLAY[n]) { b.film = new Film(await picture(`stickers/${n}_film.webp`), S.gl, n === "hat" ? 5 : 2); b.look = b.film; }
       else if (n === "words") { await document.fonts.load("40px Bangers").catch(() => {}); b.styles = []; b.style = async (i) => { const q = i % STYLES.length; b.styles[q] ||= S.look((await word(q)).tex); b.look = b.styles[q]; S.wake(); }; await b.style(0); }
       else b.look = S.look(await picture(n), n.startsWith("stickers/") ? await picture(n.replace(".webp", "_n.webp")) : null);
       return b;
@@ -126,8 +126,8 @@ export class Feed {
     if (a < 0.95) S.arcs(x, y, f.half * 0.95, a / 0.95);
     for (const b of f.bits) {
       const c = on(P, b.dx * (f.fly ? f.fly.t : 1), b.dy * (f.fly ? f.fly.t : 1)), q = { ...P, x: c.x, y: c.y, half: P.half * b.k * (f.bits.length > 1 ? 1 : 1.06), rot: rot + b.r }; let look = b.look; const live = !calm.matches && !f.fly;
-      if (f.id === "video" && live) { const n = Math.floor(t % CLIP.T / CLIP.T * CLIP.n); if (n !== b.at) { b.at = n; b.frame(n); } }
-      if (f.id === "selfie") { const beat = t / 1.0667 % 2; if (live) moved(q, { rot: 0.09 * Math.sin(t * 5.89), dy: -0.05 * Math.abs(Math.sin(t * 5.89)) }); if (beat > 1 && live) look = b.two; }
+      // both go on moving by themselves; the man in the hat starts over when he is tapped
+      if (b.film && live) { const s = Math.max(0, a); b.film.show(f.id === "video" ? PLAY.laugh(t) : PLAY.hat(s % 4.6 < 2.45 ? s % 4.6 : s % 4.6 - 2.45, s % 4.6 < 2.45 ? "" : "munch")); }
       if (f.id === "photos" && live) { const h = a - b.i * 0.095; if (h > 0 && h < 0.4) { q.y -= Math.sin(Math.PI * h / 0.4) * f.half * 0.35; q.z += 0.4; } }
       if (f.id === "photo" && a < 0.5 && live) q.rot += 0.12 * Math.sin(a * 40) * (1 - a / 0.5);
       if (f.id === "words" && live) moved(q, { rot: 0.05 * Math.sin(t * 3) }); if (f.id === "old" && a < 1 && live) moved(q, move("shake", t));
