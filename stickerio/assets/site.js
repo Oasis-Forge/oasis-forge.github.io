@@ -62,7 +62,7 @@ near("#feed", (e) => import("./feed.js").then((m) => { toys.feed = new m.Feed(e)
 near("#dress", (e) => import("./dress.js").then((m) => { toys.dress = new m.Dress(e); toys.own?.forEach((x) => toys.dress.own(x)); }));
 near("#pack", (e) => import("./pack.js").then((m) => { toys.pack = new m.Pack(e); }));
 near("#screenshots", (e) => import("./rest.js").then((m) => { toys.pile = new m.Pile(e); toys.jar = new m.Jar($("#privacy")); toys.week = new m.Week($("#free")); }));
-for (const d of document.querySelectorAll(".asks details")) d.addEventListener("toggle", () => { if (d.open) sound.play("pop", { rate: 0.8 + Math.random() * 0.5 }); });
+for (const s of document.querySelectorAll(".asks summary")) s.addEventListener("click", () => { if (!s.parentNode.open) sound.play("pop", { rate: 0.8 + Math.random() * 0.5 }); });
 const last = $(".last"); last.addEventListener("click", () => { sound.wake(); sound.play("air_horn", { key: "last" }); last.classList.add("loud"); clearTimeout(last.t); last.t = setTimeout(() => last.classList.remove("loud"), 1500); if (!calm.matches) last.animate([{ transform: "none" }, { transform: "scale(1.16, .8)", offset: 0.1 }, { transform: "scale(.94, 1.12) rotate(-4deg)", offset: 0.28 }, { transform: "scale(1.05, .97) rotate(3deg)", offset: 0.5 }, { transform: "none" }], { duration: 620, easing: "ease-out" }); });
 // a sticker from the maker can be dressed and packed too
 const adopt = sheet.adopt.bind(sheet); sheet.adopt = (m) => { const x = { img: m.tex, buf: m.buf, move: m.motion, name: m.name }; bag.add(x); (toys.own ||= []).push(x); toys.dress?.own(x); return adopt(m); };

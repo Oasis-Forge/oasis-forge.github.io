@@ -56,7 +56,7 @@
         <ol class="steps" aria-hidden="true"></ol>
         <button class="big" id="beat" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.500v13l10.500-6.500z"/><path class="stop" d="M7 7h10v10H7z"/></svg><span>Give me a beat</span></button>
         <button class="big soft" id="loop" type="button" aria-pressed="false" hidden>Loop my taps</button>
-        <a class="big soft own" href="#make">Make your own</a>
+        <a class="big soft own" href="#make">Make one now</a>
         <p class="keys">Keys <b>1</b> to <b>0</b> play them too.</p>
       </div>
       <p class="hear" aria-live="polite"></p>
@@ -124,7 +124,7 @@
         <button class="food" type="button" data-food="old" data-r="6"><span class="plate"><img src="assets/feed/old.webp" alt="" width="400" height="400" loading="lazy"></span><b>Old stickers</b><small>From WhatsApp, on Android</small></button>
       </div>
       <p class="after js"><button class="big hungry" type="button" hidden>He's hungry again</button></p>
-      <p class="fine">A pack from photos takes 3 at a time, or up to 30 with Stickerio Plus.</p>
+      <p class="fine">Lots of photos means 3 at a time for free, or up to 30 with Stickerio Plus.</p>
     </section>
 
     <section class="dress" id="dress" aria-labelledby="dress-title">
@@ -159,9 +159,9 @@
         <p class="tip" aria-live="polite">Tap stickers into the pack. Three are enough.</p>
       </header>
       <div class="desk">
-        <div class="card"><label for="packname" class="hear">Name of the pack</label><input id="packname" type="text" maxlength="22" autocomplete="off" spellcheck="false" value="Do not open"><ol class="slots" aria-label="In the pack"></ol><p class="many">3 to 30 stickers in a pack</p><span class="stamp" aria-hidden="true">Ready</span></div>
+        <div class="card"><label for="packname">Name of your pack</label><input id="packname" type="text" maxlength="22" autocomplete="off" spellcheck="false" value="Do not open"><ol class="slots" aria-label="In the pack"></ol><p class="many">3 to 30 stickers in a pack</p><span class="stamp" aria-hidden="true">Ready</span></div>
         <ul class="heap" aria-label="Your stickers"><li><img src="assets/feed/photos.webp" alt="" width="400" height="400" loading="lazy"></li></ul>
-        <div class="does js"><button class="big fill" type="button">Fill it for me</button><button class="big send" type="button" disabled>Add to WhatsApp</button><button class="big soft plane" type="button" disabled>Send it as a file</button><button class="big soft tear" type="button" disabled>Tear it in two</button></div>
+        <div class="does js"><button class="big fill" type="button">Fill it for me</button><button class="big send" type="button" disabled>Add to WhatsApp</button><button class="big soft plane" type="button" disabled>Send it to a friend</button><button class="big soft tear" type="button" disabled>Tear it in two</button></div>
       </div>
       <div class="group" hidden>
         <p class="room-name"><span class="faces" aria-hidden="true"><img src="assets/stickers/pug.webp" alt="" width="400" height="400" loading="lazy"><img src="assets/feed/llama.webp" alt="" width="400" height="400" loading="lazy"><img src="assets/stickers/sun.webp" alt="" width="400" height="400" loading="lazy"></span><b>The group</b><button class="plain back" type="button">Back to the pack</button></p>
@@ -169,7 +169,7 @@
         <p class="packed"></p>
         <ul class="tray" aria-label="Your pack"></ul>
       </div>
-      <p class="fine">The group is made up. In the app, that button puts your pack in WhatsApp. Sticker sounds depend on your WhatsApp version. Stickerio is not made by or connected with WhatsApp.</p>
+      <p class="fine">Your friends hear the sounds if their WhatsApp plays sticker sounds: that depends on the version. In the app you put the pack in WhatsApp, or send it to a friend as a file; the chat here is made up. Stickerio is not made by or connected with WhatsApp.</p>
     </section>
 
     <section class="screens" id="screenshots" aria-labelledby="screens-title">
@@ -198,8 +198,8 @@
     <section class="private" id="privacy" aria-labelledby="privacy-title">
       <div class="two">
         <header class="top">
-          <p class="lead" id="privacy-title">Where do your pictures go?</p>
-          <h2 class="say">Nowhere.</h2>
+          <p class="lead" id="privacy-title">Where do your pictures and sounds go?</p>
+          <h2 class="say">Nowhere by themselves.</h2>
           <p class="tip js" aria-live="polite">Shake the phone. Nothing falls out.</p>
         </header>
         <button class="jar" type="button" aria-label="A phone full of stickers. Shake it."><span class="inside"><img src="assets/stickers/oof.webp" alt="" width="400" height="400" loading="lazy" data-k="0.58"><img src="assets/stickers/laugh.webp" alt="" width="400" height="400" loading="lazy" data-k="0.52"><img src="assets/stickers/cat.webp" alt="" width="400" height="400" loading="lazy" data-k="0.54"><img src="assets/stickers/yay.webp" alt="" width="400" height="400" loading="lazy" data-k="0.42"><img src="assets/stickers/pug.webp" alt="" width="400" height="400" loading="lazy" data-k="0.4"><img src="assets/stickers/rice.webp" alt="" width="400" height="400" loading="lazy" data-k="0.48"><img src="assets/stickers/hat.webp" alt="" width="400" height="400" loading="lazy" data-k="0.44"></span></button>
@@ -214,13 +214,13 @@
       <header class="top">
         <p class="lead" id="free-title">Free, and paid</p>
         <h2 class="say">Making is free.</h2>
-        <p class="tip" aria-live="polite">Some things take an extra. You get eight free ones a week: pop them.</p>
+        <p class="tip" aria-live="polite">Fancy voices, moves, layers and frames use up an extra. Eight are free every week. Pop one.</p>
       </header>
       <ul class="wrap" aria-label="Eight free extras"><li><button class="bubble" type="button" data-what="Chipmunk" aria-pressed="false" aria-label="Extra 1: Chipmunk"><span>Chipmunk</span></button></li><li><button class="bubble" type="button" data-what="Spin" aria-pressed="false" aria-label="Extra 2: Spin"><span>Spin</span></button></li><li><button class="bubble" type="button" data-what="Comic frame" aria-pressed="false" aria-label="Extra 3: Comic frame"><span>Comic frame</span></button></li><li><button class="bubble" type="button" data-what="Robot" aria-pressed="false" aria-label="Extra 4: Robot"><span>Robot</span></button></li><li><button class="bubble" type="button" data-what="Layers" aria-pressed="false" aria-label="Extra 5: Layers"><span>Layers</span></button></li><li><button class="bubble" type="button" data-what="Bounce" aria-pressed="false" aria-label="Extra 6: Bounce"><span>Bounce</span></button></li><li><button class="bubble" type="button" data-what="Film frame" aria-pressed="false" aria-label="Extra 7: Film frame"><span>Film frame</span></button></li><li><button class="bubble" type="button" data-what="Echo" aria-pressed="false" aria-label="Extra 8: Echo"><span>Echo</span></button></li></ul>
       <p class="after js"><button class="big ad" type="button" hidden>Watch an ad for one more</button><button class="big soft plus" type="button" hidden>What if I had Plus?</button><button class="plain monday" type="button" hidden>Next Monday</button></p>
       <div class="deals">
-        <div><h3>Free</h3><p>Making stickers with sound and adding them to WhatsApp, with ads from Google. Eight extras a week for motion, layers and Plus voices, sounds, styles and frames. Watch an ad for one more, up to 5 a week. A pack from photos takes 3 at a time.</p></div>
-        <div><h3>Stickerio Plus</h3><p>Unlimited extras, a pack from up to 30 photos at once, a weekly backup into a folder you pick, library tools, and no ads. It is a subscription, monthly or yearly. For new subscribers the yearly plan starts with a 7-day free trial, then renews automatically until you cancel. The monthly plan has no trial.</p></div>
+        <div><h3>Free</h3><p>Making stickers with sound and adding them to WhatsApp, with ads from Google. Eight extras a week for motion, layers and Plus voices, sounds, styles and frames. Want more? Each ad you watch adds one, up to 5 a week. A pack from photos takes 3 at a time.</p></div>
+        <div><h3>Stickerio Plus</h3><p>Unlimited extras, a pack from up to 30 photos at once, a weekly backup into a folder you pick, tools for a big collection, and no ads. It is a subscription, monthly or yearly. For new subscribers the yearly plan starts with a <span class="one">7-day</span> free trial, then renews automatically until you cancel. The monthly plan has no trial.</p></div>
         <div><h3>Remove ads</h3><p>A separate one-time purchase that stops ad breaks.</p></div>
       </div>
     </section>
@@ -228,12 +228,12 @@
     <section class="know" id="know" aria-labelledby="know-title">
       <h2 class="say" id="know-title">Before you ask.</h2>
       <div class="asks">
-        <details><summary>Will my friends hear it?</summary><p>If their WhatsApp plays sticker sounds. That depends on the version, and it may not have reached everyone yet. WhatsApp Business adds these stickers without their sounds for now.</p></details>
+        <details open><summary>Will my friends hear it?</summary><p>If their WhatsApp plays sticker sounds. That depends on the version, and it may not have reached everyone yet. WhatsApp Business adds these stickers without their sounds for now.</p></details>
         <details><summary>Does it work on my phone?</summary><p>It needs Android 10 or iOS 17, or newer. The app speaks 21 languages and is for people 16 and over.</p></details>
         <details><summary>Can I bring my old stickers?</summary><p>On Android, yes: import the ones you have in WhatsApp, sort them into packs and edit them.</p></details>
         <details><summary>What if I change my mind?</summary><p>Open a saved sticker again and keep editing. You can also join two packs, split one in two, or back up your stickers to a file.</p></details>
         <details><summary>Is this from WhatsApp?</summary><p>No. Stickerio is made by Oasis Forge. It is not made by or connected with WhatsApp. Packs go in through WhatsApp's own sticker packs.</p></details>
-        <details><summary>Who are the people on the stickers?</summary><p>Real ones, from long ago. Fred Ott sneezed for Edison's camera in 1894. The man in the hat swallows the cameraman in “The Big Swallow” (1901). The happy man with the rice was photographed in China between 1901 and 1904. Bertha Regustus laughs in “Laughing Gas” (1907). And the one who points at you is the painter Joseph Ducreux, by himself. All of these pictures are in the public domain.</p></details>
+        <details open><summary>Who are the people on the stickers?</summary><p>Real ones, from long ago. The woman who laughs is Bertha Regustus, the star of “Laughing Gas” (1907). Fred Ott sneezed for Edison's camera in 1894. The man in the hat swallows the cameraman in “The Big Swallow” (1901). The happy man with the rice was photographed in China between 1901 and 1904. And the one who points at you is the painter Joseph Ducreux, by himself. All of these pictures are in the public domain.</p></details>
       </div>
     </section>
 
