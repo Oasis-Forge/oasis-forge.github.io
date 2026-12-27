@@ -5,7 +5,7 @@ title: Privacy Policy – Stickerio
 
 _Effective 26 December 2026._
 
-This policy covers the Stickerio app ("the app", formerly called Memeback) for Android and iPhone, published by **Oasis Forge**. The two apps differ in some places. What is different on iPhone is under **[On iPhone](#on-iphone)**, and for the iPhone app that part counts.
+This policy covers the Stickerio app ("the app") for Android and iPhone, published by **Oasis Forge**. The two apps differ in some places. What is different on iPhone is under **[On iPhone](#on-iphone)**, and for the iPhone app that part counts.
 
 ## Summary
 
