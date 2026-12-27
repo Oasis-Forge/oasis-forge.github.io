@@ -35,7 +35,7 @@ one-trip|docs/privacy-policy.md|one-trip/privacy-policy.md
 Stick-it|docs/privacy-policy.md|stick-it/privacy-policy.md
 territory-conquest|docs/privacy-policy.md|territory-conquest/privacy-policy.md
 Two Rooms|docs/privacy-policy.md|two-rooms/privacy-policy.md
-memecho|docs/privacy-policy.md|memeback/privacy-policy.md
+memecho|docs/privacy-policy.md|stickerio/privacy-policy.md
 Tinkersmith-Machine-Repair|Docs/privacy-policy.md|tinkersmith/privacy-policy.md
 Rooftop Empire|Docs/privacy-policy.md|rooftop-empire/privacy-policy.md
 '
