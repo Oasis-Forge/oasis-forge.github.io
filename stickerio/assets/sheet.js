@@ -11,12 +11,14 @@ export const teal = () => (matchMedia("(prefers-color-scheme: dark)").matches ? 
 
 // its sound, what comes on the next taps, how long the loud face stays, and the colour of its light in the loop
 const CAST = {
-  oof: { snd: "air_horn", face: 1.15, act: 1.1, tint: "#FF6B4A" }, laugh: { snd: "laugh", face: 1.95, act: 1.95, gloss: 0.25, tint: "#8E5A3C" },
-  yay: { snd: "ta_da", more: ["cheer"], act: 0.9, tint: "#1F6F8B" }, nope: { snd: "scratch", more: ["buzzer"], act: 0.75, tint: "#B48BE0" },
-  cat: { snd: "cat_meow", more: ["opera", "laugh"], face: 1, act: 1, gloss: 0.3, tint: "#C08A4E" }, joker: { snd: "rimshot", more: ["crowd_gasp"], face: 1.3, act: 1.3, gloss: 0.2, tint: "#C79A2F" },
-  rice: { snd: "munch", more: ["cheer"], act: 1.1, gloss: 0.25, tint: "#8C7F86" }, sneeze: { snd: "sneeze", face: 1.45, act: 1.45, gloss: 0.25, tint: "#C9A66B" },
-  hat: { snd: "evil_laugh", more: ["munch"], face: 2.45, act: 2.45, gloss: 0.25, tint: "#3D3A40" }, pug: { snd: "dun", more: ["sad_trombone"], act: 1.7, gloss: 0.2, tint: "#A98C84" },
+  oof: { snd: "air_horn", face: 1.15, act: 1.1, tint: "#FF6B4A" }, laugh: { snd: "laugh_big", face: 1.95, act: 1.95, gloss: 0.25, tint: "#8E5A3C" },
+  yay: { snd: "ta_da_wow", more: ["cheer_hooray"], act: 1.2, tint: "#1F6F8B" }, nope: { snd: "scratch", more: ["buzzer"], act: 0.75, tint: "#B48BE0" },
+  cat: { snd: "cat_curious", more: ["opera", "laugh_big"], face: 0.8, act: 0.8, gloss: 0.3, tint: "#C08A4E" }, joker: { snd: "rimshot", more: ["crowd_gasps"], face: 1.3, act: 1.3, gloss: 0.2, tint: "#C79A2F" },
+  rice: { snd: "munch", more: ["cheer_hooray"], act: 1.1, gloss: 0.25, tint: "#8C7F86" }, sneeze: { snd: "sneeze", face: 1.45, act: 1.45, gloss: 0.25, tint: "#C9A66B" },
+  hat: { snd: "laugh_evil", more: ["munch"], face: 2.45, act: 2.45, gloss: 0.25, tint: "#3D3A40" }, pug: { snd: "dun", more: ["womp"], act: 1.7, gloss: 0.2, tint: "#A98C84" },
 };
+// second sounds that the movement waits for: it lasts as long as they do, at most this many seconds
+const LASTS = { opera: 2.2, laugh_big: 2.2, cheer_hooray: 1.7, crowd_gasps: 2, womp: 2.7 };
 const POSES = { oof: ["loud", "sleep"], pug: ["hm", "loud"], yay: [], nope: [], rice: [] };
 
 /** The four movements of the maker, [t] in seconds; numbers are parts of the sticker's half size. */
@@ -135,7 +137,7 @@ export class Sheet {
     if (v < 90) { s.vx = s.vy = 0; s.vz = -1; } else { s.vx = vx; s.vy = vy; s.vz = 0.5 + Math.min(1, v / top) * 1.4; s.vr = clamp((q.gx * vy - q.gy * vx) / (s.r * s.r) * 0.5, -9, 9); if (v > 700) sound.play("whoosh", { gain: 0.35 * Math.min(1, v / top + 0.3), rate: 0.9 + v / top * 0.4 }); }
   }
   /** Somebody is here. Now is the time to fetch what the stickers say next. */
-  poke() { if (!this.more) { this.more = true; this.later?.(); for (const n of ["boom", "crowd_gasp", ...this.list.flatMap((s) => s.part.more || [])]) sound.load(n); } this.last = performance.now(); const o = this.by.oof; if (o.asleep) { o.asleep = false; o.look = "calm"; if (!calm.matches) { o.vz = 1.7; o.z = 0.02; } } this.onpoke?.(); }
+  poke() { if (!this.more) { this.more = true; this.later?.(); for (const n of ["boom", "crowd_gasps", ...this.list.flatMap((s) => s.part.more || [])]) sound.load(n); } this.last = performance.now(); const o = this.by.oof; if (o.asleep) { o.asleep = false; o.look = "calm"; if (!calm.matches) { o.vz = 1.7; o.z = 0.02; } } this.onpoke?.(); }
   pan(s) { return (s.x / this.W * 2 - 1) * 0.6; }
 
   // ---------------------------------------------------------------- a tap
@@ -146,7 +148,7 @@ export class Sheet {
     if (this.looping && sound.beating && !how.loop && !how.bump) { this.slots[g.step % 32].add(s.id); s.justAt = g.step; this.onloop?.(this.slots); }
     // on its own a sticker has more to say; on the beat it stays one instrument
     const all = [s.part.snd, ...(s.part.more || [])], b = s.made ? s.made.buf : all[sound.beating || how.bump ? 0 : s.turn++ % all.length]; s.said = b;
-    sound.play(b, { at: g.at, key: s.id, pan: this.pan(s), rate: 2 ** ((s.part.semi || 0) / 12), gain: (s.part.gain || 1) * k, stop: how.stop || 0 }).then((d) => { if (b === "opera" && k > 0.7 && s.act > 0) { s.len = Math.min(d, 2.2); s.face = s.act + s.len * 0.85; } });
+    sound.play(b, { at: g.at, key: s.id, pan: this.pan(s), rate: 2 ** ((s.part.semi || 0) / 12), gain: (s.part.gain || 1) * k, stop: how.stop || 0 }).then((d) => { if (LASTS[b] && b !== s.part.snd && k > 0.7 && s.act > 0) { s.len = Math.min(d, LASTS[b]); s.face = s.act + s.len * 0.85; } });
     if (wait > 12) { s.sq = Math.max(s.sq, 0.35); setTimeout(() => this.react(s, from, k), wait); } else this.react(s, from, k);
     this.go();
   }
@@ -173,7 +175,7 @@ export class Sheet {
     if (s.tries >= 5) {
       s.up = true; s.look = "loud"; s.el.setAttribute("aria-label", "Pug, wide awake: dun, dun, duuun"); this.say?.("The pug woke up."); sound.play("boom");
       this.strike(s); s.flip = this.clock(); s.vsq += 8;
-      if (!calm.matches) { for (const q of "abcd") this.spray(q, s, 7, { up: 560, grav: 900, spread: 2, size: 0.27, life: 1.5 }); later(260, () => { sound.play("crowd_gasp", { gain: 0.55 }); for (const o of this.list) if (o !== s && !o.held) { o.z = 0.01; o.vz = 1.2 + Math.random() * 0.6; o.quiet = true; } this.go(); }); }
+      if (!calm.matches) { for (const q of "abcd") this.spray(q, s, 7, { up: 560, grav: 900, spread: 2, size: 0.27, life: 1.5 }); later(260, () => { sound.play("crowd_gasps", { gain: 0.55 }); for (const o of this.list) if (o !== s && !o.held) { o.z = 0.01; o.vz = 1.2 + Math.random() * 0.6; o.quiet = true; } this.go(); }); }
     }
     this.go();
   }
@@ -284,7 +286,7 @@ export class Sheet {
       else if (s.id === "rice") { const b = (th(0.03, 0.06) + th(0.29, 0.06) + th(0.52, 0.06) + th(0.75, 0.06)) * s.actK; p.sy -= 0.13 * b; p.sx += 0.07 * b; p.y += u * 0.08 * b; p.rot += 0.05 * (th(0.03) - th(0.29) + th(0.52) - th(0.75)) * s.actK; }
       else if (s.id === "yay") { p.wob = 0.2 * k; p.wdir = 0; p.wph = -a * 17; p.y -= u * 0.5 * Math.abs(S(a * 9.5)) * k; p.half *= 1 + 0.1 * k; }
       else if (s.id === "nope") { p.x += u * 0.24 * k * S(a * 31); p.rot += 0.12 * k * S(a * 31 + 0.7); p.ty += 0.4 * k * S(a * 31); }
-      else if (s.id === "pug") { const w = (x) => Math.max(0, Math.min(1, (a - x) * 18)), b = Math.min(1, e * 5) * s.actK, j = th(0.02, 0.09) + th(0.32, 0.09) + 1.4 * th(0.66, 0.14); p.half *= 1 + b * (0.1 * w(0) + 0.12 * w(0.3) + 0.24 * w(0.62)); p.x += u * 0.06 * b * j * S(a * 170); p.z += 0.5 * b * w(0.62); }
+      else if (s.id === "pug") { const [x1, x2, x3] = s.said === "womp" ? [0.1, 0.55, 1.8] : [0.02, 0.32, 0.66], w = (x) => Math.max(0, Math.min(1, (a - x) * 18)), b = Math.min(1, e * 5) * s.actK, j = th(x1, 0.09) + th(x2, 0.09) + 1.4 * th(x3, 0.14); p.half *= 1 + b * (0.1 * w(x1 - 0.02) + 0.12 * w(x2 - 0.02) + 0.24 * w(x3 - 0.04)); p.x += u * 0.06 * b * j * S(a * 170); p.z += 0.5 * b * w(x3 - 0.04); }
     }
     if (s.made?.motion && (a < 3 || sound.beating) && !s.held) { const m = motionPose(s.made.motion, a < 3 ? Math.max(0, a) : t), k = sound.beating ? 1 : Math.min(1, (3 - a) * 3); p.x += (m.dx || 0) * s.half * k; p.y += (m.dy || 0) * s.half * k; p.rot += (m.rot || 0) * (s.made.motion === "spin" ? 1 : k); p.z += (m.z || 0) * k; p.sx *= 1 + ((m.sx || 1) - 1) * k; p.sy *= 1 + ((m.sy || 1) - 1) * k; p.half *= m.k || 1; if (m.wob) { p.wob = m.wob * k; p.wdir = m.wdir; p.wph = m.wph; } p.curl += (m.curl || 0) * k; }
     if (s.asleep) { const b = Math.sin(t * 1.9); p.sx += 0.022 * b; p.sy += 0.03 * b; p.rot += 0.05; }

@@ -7,12 +7,12 @@ import { bake, canvas, plateOf } from "./bake.js";
 
 // where the head, the eyes and the mouth are, in parts of the half size, and how big a hat it takes
 const WHO = {
-  pug: { name: "pug", src: "stickers/pug.webp", nrm: "stickers/pug_n.webp", snd: "sad_trombone", top: [0.1, -0.84], eyes: [0.19, -0.27, 0.56], lip: [0.21, -0.09] },
-  cat: { name: "cat", src: "stickers/cat.webp", nrm: "stickers/cat_n.webp", snd: "cat_meow", top: [0, -0.74], eyes: [-0.07, -0.42, 0.34], lip: [-0.06, -0.2], hat: 0.8 },
-  llama: { name: "llama", src: "feed/llama.webp", snd: "aww", top: [0, -0.86], eyes: [0, -0.08, 0.86], lip: [0, 0.34], hat: 1.1 },
-  joker: { name: "man in a hat", src: "stickers/joker.webp", nrm: "stickers/joker_n.webp", snd: "evil_laugh", top: [0.02, -0.84], eyes: [-0.04, -0.45, 0.22], lip: [-0.03, -0.32], hat: 0.66 },
-  pearl: { name: "girl with the pearl", src: "feed/pearl.webp", snd: "crowd_gasp", top: [-0.06, -0.82], eyes: [-0.35, -0.33, 0.32], lip: [-0.41, -0.07], hat: 0.8 },
-  sun: { name: "laughing face", src: "stickers/sun.webp", nrm: "stickers/sun_n.webp", snd: "laugh", top: [0, -0.84], eyes: [0, -0.15, 0.7], lip: [0, 0.08] },
+  pug: { name: "pug", src: "stickers/pug.webp", nrm: "stickers/pug_n.webp", snd: "womp", top: [0.1, -0.84], eyes: [0.19, -0.27, 0.56], lip: [0.21, -0.09] },
+  cat: { name: "cat", src: "stickers/cat.webp", nrm: "stickers/cat_n.webp", snd: "cat_curious", top: [0, -0.74], eyes: [-0.07, -0.42, 0.34], lip: [-0.06, -0.2], hat: 0.8 },
+  llama: { name: "llama", src: "feed/llama.webp", snd: "aww_soft", top: [0, -0.86], eyes: [0, -0.08, 0.86], lip: [0, 0.34], hat: 1.1 },
+  joker: { name: "man in a hat", src: "stickers/joker.webp", nrm: "stickers/joker_n.webp", snd: "laugh_evil", top: [0.02, -0.84], eyes: [-0.04, -0.45, 0.22], lip: [-0.03, -0.32], hat: 0.66 },
+  pearl: { name: "girl with the pearl", src: "feed/pearl.webp", snd: "crowd_gasps", top: [-0.06, -0.82], eyes: [-0.35, -0.33, 0.32], lip: [-0.41, -0.07], hat: 0.8 },
+  sun: { name: "laughing face", src: "stickers/sun.webp", nrm: "stickers/sun_n.webp", snd: "laugh_big", top: [0, -0.84], eyes: [0, -0.15, 0.7], lip: [0, 0.08] },
 };
 // how the sticker sits in each frame, and what the frame is called
 const FRAMES = {
@@ -40,7 +40,7 @@ export class Dress {
     grab($(".doll"), { box: $(".mirror"), tap: () => { sound.wake(); this.strike(); }, lift: (p) => this.lift(p), drag: () => this.stage.wake(), drop: (p) => this.drop(p) }); this.marks();
   }
   async fetch() {
-    const S = this.stage; for (const w of Object.values(WHO)) if (w.snd) sound.load(w.snd); sound.load("ta_da");
+    const S = this.stage; for (const w of Object.values(WHO)) if (w.snd) sound.load(w.snd); sound.load("ta_da_wow");
     await Promise.all(Object.entries(WHO).filter(([, w]) => w.src).map(async ([k, w]) => { const [i, n] = await Promise.all([picture(w.src), w.nrm ? picture(w.nrm) : null]); w.img = i; w.look = S.look(i, n); }));
     Promise.all(Object.keys(PARTS).map(async (k) => { const i = await picture(`dress/${k}.webp`); this.cache.set("part " + k, S.look(i)); })).then(() => { this.dressed = true; S.wake(); return this.ahead(); }); this.say(false);
     // letters as they really look, on the buttons
