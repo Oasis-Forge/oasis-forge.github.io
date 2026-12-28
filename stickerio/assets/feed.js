@@ -9,10 +9,10 @@ import { Film, PLAY } from "./films.js";
 const CLIP = { n: 15, cols: 5, T: 1.25 };
 // what each thing turns into: its stickers, their places round the middle, their sounds
 const OUT = {
-  photo: { says: "The llama, cut out for you.", out: [["feed/llama.webp"]], play: () => sound.play("aww", { key: "f1" }) },
-  video: { says: "It moves, and keeps its sound.", out: [["laugh"]], play: () => sound.play("laugh", { key: "f2" }) },
-  selfie: { says: "A selfie from 1901. It moves too.", out: [["hat"]], play: () => sound.play("evil_laugh", { key: "f3" }) },
-  words: { says: "In any style. Tap it again.", out: [["words"]], play: (f) => { sound.play("rooster", { key: "f4", rate: 1 + 0.06 * (f.turn % 4) }); } },
+  photo: { says: "The llama, cut out for you.", out: [["feed/llama.webp"]], play: () => sound.play("aww_soft", { key: "f1" }) },
+  video: { says: "It moves, and keeps its sound.", out: [["laugh"]], play: () => sound.play("laugh_big", { key: "f2" }) },
+  selfie: { says: "A selfie from 1901. It moves too.", out: [["hat"]], play: () => sound.play("laugh_evil", { key: "f3" }) },
+  words: { says: "In any style. Tap it again.", out: [["words"]], play: (f) => { sound.play("rooster_crow", { key: "f4", rate: 1 + 0.06 * (f.turn % 4) }); } },
   photos: { says: "A whole pack in one go.", out: [["feed/cookie.webp", -0.52, -0.44, 0.6, -0.16], ["stickers/burger.webp", 0.5, -0.42, 0.62, 0.12], ["stickers/record.webp", -0.5, 0.46, 0.56, 0.1], ["feed/gasp.webp", 0.5, 0.48, 0.58, -0.1]], play: () => [0, 1, 2, 3].forEach((i) => setTimeout(() => sound.note(i * 2 + 1), i * 95)) },
   old: { says: "In a pack, and now it honks.", out: [["stickers/joker.webp"]], play: () => sound.play("air_horn", { key: "f6", gain: 0.8 }) },
 };
@@ -31,7 +31,7 @@ export class Feed {
   }
   async fetch() {
     const S = this.stage, L = (n, nrm) => Promise.all([picture(n), nrm ? picture(nrm) : null]).then(([a, b]) => S.look(a, b)), o = this.oof, faces = ["eyes_dot", "eyes_arc", "eyes_tight", "mouth_smile", "mouth_wide", "mouth_chew1", "mouth_chew2", "mouth_full", "mouth_blow", "mouth_grin"];
-    for (const n of ["aww", "laugh", "evil_laugh", "rooster", "air_horn", "whoosh", "pop"]) sound.load(n);
+    for (const n of ["aww_soft", "laugh_big", "laugh_evil", "rooster_crow", "air_horn", "whoosh", "pop"]) sound.load(n);
     o.looks = {}; const jobs = [L("feed/body.webp", "stickers/oof_n.webp").then((l) => { o.body = l; }), ...faces.map((n) => picture(`feed/${n}.webp`).then((i) => { o.looks[n] = S.look(i, null, false); }))];
     for (const f of this.foods) jobs.push(picture(`feed/${f.id}.webp`).then((i) => { f.raw = S.look(i); }));
     await Promise.all(jobs);

@@ -8,7 +8,7 @@ const still = () => calm.matches;
 /** The app's own screens. Throw the top one away and the next one is there; tap it and it talks back. */
 export class Pile {
   // what each screen says when it is tapped, and how it moves
-  static ACTS = [["coin", 1, "hop"], ["boing", 1, "hop"], ["laugh", 1.55, "shake"], ["aww", 1, "sway"], ["dog_bark", 1, "bark"], ["cheer", 1, "hop"]];
+  static ACTS = [["coin", 1, "hop"], ["boing", 1, "hop"], ["laugh_big", 1.55, "shake"], ["aww_soft", 1, "sway"], ["dog_big", 1, "bark"], ["cheer_hooray", 1, "hop"]];
   constructor(root) {
     this.root = root; this.box = root.querySelector(".pile"); this.items = [...this.box.children]; this.n = this.items.length; this.at = 0; this.about = root.querySelector(".about"); this.count = root.querySelector(".count");
     this.items.forEach((li, i) => {
@@ -42,8 +42,8 @@ export class Pile {
   act(i) {
     const [s, rate, how] = Pile.ACTS[i]; sound.wake(); sound.play(s, { rate, key: "app" }); if (still()) return;
     const r = (d, y = 0, k = 1) => ({ transform: `translateY(${y}px) rotate(${d}deg) scale(${k})` }), M = {
-      hop: [[r(0), r(0, 6, 0.95), r(-3, -34, 1.04), r(2, 0, 0.98), r(0, -9), r(0)], 620], bark: [[r(0), r(-3, -20, 1.05), r(0), r(3, -20, 1.05), r(0)], 460],
-      sway: [[r(0), r(-6), r(6), r(-5), r(4), r(0)], 1900], shake: [Array.from({ length: 15 }, (_, k) => r(k && k < 14 ? (k % 2 ? 2.4 : -2.4) : 0)), 1050] }[how];
+      hop: [[r(0), r(0, 6, 0.95), r(-3, -34, 1.04), r(2, 0, 0.98), r(0, -9), r(0)], 620], bark: [[r(0), r(-3, -20, 1.05), r(0)], 300],
+      sway: [[r(0), r(-6), r(6), r(-5), r(4), r(0)], 1150], shake: [Array.from({ length: 15 }, (_, k) => r(k && k < 14 ? (k % 2 ? 2.4 : -2.4) : 0)), 1050] }[how];
     this.items[i].querySelector("button").animate(M[0], { duration: M[1], easing: "ease-in-out" });
   }
 }
@@ -89,7 +89,7 @@ export class Week {
     this.root = root; this.tip = root.querySelector(".tip"); this.all = [...root.querySelectorAll(".bubble")]; this.ads = 0; this.pops = 0; this.first = this.tip.textContent; const $ = (q) => root.querySelector(q);
     this.all.forEach((b) => b.addEventListener("click", () => this.pop(b))); this.more = $(".ad"); this.plus = $(".plus"); this.again = $(".monday"); sound.load("pop"); sound.load("sparkle"); sound.load("coin");
     this.more.addEventListener("click", () => this.ad()); this.plus.addEventListener("click", () => { sound.wake(); this.forever = true; root.classList.add("golden"); this.fill(); sound.play("sparkle"); this.tip.textContent = "With Plus they never run out. Go on."; this.show(false, false, true); this.all[0].focus({ preventScroll: true }); });
-    this.again.addEventListener("click", () => { sound.wake(); this.forever = false; this.ads = this.pops = 0; root.classList.remove("golden"); this.fill(); sound.play("rooster", { gain: 0.8 }); this.tip.textContent = "Monday again. Eight new ones."; this.show(false, false, false); this.all[0].focus({ preventScroll: true }); });
+    this.again.addEventListener("click", () => { sound.wake(); this.forever = false; this.ads = this.pops = 0; root.classList.remove("golden"); this.fill(); sound.play("rooster_crow", { gain: 0.8 }); this.tip.textContent = "Monday again. Eight new ones."; this.show(false, false, false); this.all[0].focus({ preventScroll: true }); });
   }
   show(ad, plus, again) { this.more.hidden = !ad; this.plus.hidden = !plus; this.again.hidden = !again; }
   fill() { for (const b of this.all) this.blow(b); }
@@ -98,7 +98,7 @@ export class Week {
     if (b.classList.contains("popped")) return; sound.wake(); b.classList.add("popped"); b.setAttribute("aria-pressed", "true"); sound.play("pop", { rate: 0.85 + (this.pops++ % 8) * 0.07, gain: 1.25 }); if (!still()) b.animate([{ transform: "scale(1.22)" }, { transform: "scale(.9)", offset: 0.45 }, { transform: "none" }], { duration: 190 });
     if (this.forever) { setTimeout(() => { if (this.forever) this.blow(b); }, 650); return; }
     const left = this.all.filter((x) => !x.classList.contains("popped")).length; if (left) { this.tip.textContent = `${b.dataset.what}. ${left} left this week.`; return; }
-    const more = this.ads < 5; this.tip.textContent = more ? this.ads ? "Gone again." : "All eight gone, and it's only Monday." : "That was all of them, until next week."; if (!this.ads) sound.play("sad_trombone", { at: 0.25, gain: 0.8 }); this.show(more, true, true);
+    const more = this.ads < 5; this.tip.textContent = more ? this.ads ? "Gone again." : "All eight gone, and it's only Monday." : "That was all of them, until next week."; if (!this.ads) sound.play("womp", { at: 0.25, gain: 0.8 }); this.show(more, true, true);
   }
   async ad() {
     if (this.watching) return; this.watching = true; this.ads++; sound.wake(); this.more.disabled = true; this.tip.textContent = "Imagine an ad here."; await nap(still() ? 500 : 1300); this.more.disabled = false; this.watching = false; if (this.forever) return;

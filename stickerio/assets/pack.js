@@ -4,8 +4,8 @@ import { sound } from "./sound.js";
 import { calm } from "./sheet.js";
 
 const HEAP = [
-  ["oof", "stickers/oof.webp", "Oof", "air_horn", 1, "shake"], ["lol", "clip laugh", "Woman laughing, a moving one", "laugh", 1, "beat"], ["please", "clip", "Begging cat, a moving one", "cat_meow", 1.12, null], ["hat", "stickers/hat.webp", "Smug man in a hat", "evil_laugh", 1, "nod"], ["yay", "stickers/yay.webp", "YAY!", "ta_da", 1, "bounce"], ["pug", "stickers/pug.webp", "Pug in a blanket", "sad_trombone", 1, "nod"],
-  ["rice", "stickers/rice.webp", "Happy man with rice", "munch", 1, "bounce"], ["sneeze", "clip sneeze", "Man sneezing, a moving one", "sneeze", 1, "beat"], ["llama", "feed/llama.webp", "Llama", "aww", 1, "nod"], ["burger", "stickers/burger.webp", "Burger", "munch", 1, "bounce"], ["joker", "stickers/joker.webp", "The man who points", "rimshot", 1, "beat"],
+  ["oof", "stickers/oof.webp", "Oof", "air_horn", 1, "shake"], ["lol", "clip laugh", "Woman laughing, a moving one", "laugh_big", 1, "beat"], ["please", "clip", "Begging cat, a moving one", "cat_curious", 1.12, null], ["hat", "stickers/hat.webp", "Smug man in a hat", "laugh_evil", 1, "nod"], ["yay", "stickers/yay.webp", "YAY!", "ta_da_wow", 1, "bounce"], ["pug", "stickers/pug.webp", "Pug in a blanket", "womp", 1, "nod"],
+  ["rice", "stickers/rice.webp", "Happy man with rice", "munch", 1, "bounce"], ["sneeze", "clip sneeze", "Man sneezing, a moving one", "sneeze", 1, "beat"], ["llama", "feed/llama.webp", "Llama", "aww_soft", 1, "nod"], ["burger", "stickers/burger.webp", "Burger", "munch", 1, "bounce"], ["joker", "stickers/joker.webp", "The man who points", "rimshot", 1, "beat"],
   ["record", "stickers/record.webp", "Record", "groove", 1, "spin"], ["nope", "stickers/nope.webp", "NOPE", "scratch", 1, "shake"], ["gasp", "feed/gasp.webp", "Shocked man", "dun", 1, "beat"], ["cookie", "feed/cookie.webp", "Cookie", "coin", 1, "spin"],
 ];
 const ROOM = 10, LEAST = 3;
@@ -22,7 +22,7 @@ export class Pack {
   constructor(root) {
     this.root = root; const $ = (q) => root.querySelector(q); this.$ = $; this.heap = $(".heap"); this.said = $(".tip"); this.slots = Array.from({ length: ROOM }, () => $(".slots").appendChild(el("li"))); this.items = []; this.heap.replaceChildren();
     for (const [id, src, name, snd, rate, act] of HEAP) this.put({ id, src, name, snd, rate, act }); for (const x of bag.list) this.fromPage(x); bag.tell = (x) => this.fromPage(x);
-    for (const s of ["pop", "sparkle", "level_up", "crowd_gasp", ...HEAP.map((x) => x[3])]) sound.load(s);
+    for (const s of ["pop", "sparkle", "level_up_voice", "crowd_gasps", ...HEAP.map((x) => x[3])]) sound.load(s);
     const tap = (q, f) => $(q).addEventListener("click", () => { sound.wake(); f(); }); tap(".fill", () => this.all()); tap(".send", () => this.open()); tap(".tear", () => this.tear()); tap(".plane", () => this.plane()); tap(".back", () => this.close()); this.count();
   }
   /** One more sticker for the heap. */
@@ -41,7 +41,7 @@ export class Pack {
   act(b, k) { if (!calm.matches && FRAMES[k]) b.firstElementChild.animate(FRAMES[k], { duration: k === "sway" || k === "nod" ? 900 : 620, easing: "ease-out" }); }
   async all() { for (const x of this.items) { if (this.packed.length >= ROOM) break; if (x.slot === undefined) { this.add(x); await nap(calm.matches ? 0 : 105); } } }
   count() { const n = this.packed.length; this.$(".many").textContent = n === 0 ? "3 to 30 stickers in a pack" : n < LEAST ? `${n} in. ${LEAST - n} more to go` : `${n} of 30, still and moving together`; const ok = n >= LEAST; for (const q of [".send", ".plane"]) this.$(q).disabled = !ok; this.$(".tear").disabled = n < 6; this.$(".fill").hidden = n >= LEAST; if (!ok) this.root.classList.remove("ready"); }
-  ready() { this.root.classList.add("ready"); sound.stamp(); setTimeout(() => sound.play("level_up", { gain: 0.8 }), 90); this.said.textContent = "Three is enough for a pack. More is funnier."; if (!calm.matches) { this.$(".stamp").animate([{ transform: "rotate(-9deg) scale(2.6)", opacity: 0 }, { transform: "rotate(-9deg) scale(.92)", opacity: 1, offset: 0.55 }, { transform: "rotate(-9deg)" }], { duration: 260, easing: "ease-in" }); this.$(".card").animate([{ transform: "none" }, { transform: "translateY(5px) rotate(.6deg)", offset: 0.6 }, { transform: "none" }], { duration: 380, delay: 130 }); } }
+  ready() { this.root.classList.add("ready"); sound.stamp(); setTimeout(() => sound.play("level_up_voice", { gain: 0.8 }), 90); this.said.textContent = "Three is enough for a pack. More is funnier."; if (!calm.matches) { this.$(".stamp").animate([{ transform: "rotate(-9deg) scale(2.6)", opacity: 0 }, { transform: "rotate(-9deg) scale(.92)", opacity: 1, offset: 0.55 }, { transform: "rotate(-9deg)" }], { duration: 260, easing: "ease-in" }); this.$(".card").animate([{ transform: "none" }, { transform: "translateY(5px) rotate(.6deg)", offset: 0.6 }, { transform: "none" }], { duration: 380, delay: 130 }); } }
   // split a pack in two, join packs into one
   tear() { if (this.torn) { this.tape(); return; } this.torn = true; const p = this.packed, k = Math.ceil(p.length / 2); p.forEach((x, i) => { const s = i < k ? i : ROOM / 2 + i - k; if (s !== x.slot) { x.slot = s; this.fly(x.b, () => this.slots[s].append(x.b), 260); } }); sound.rip(); this.root.classList.add("torn"); this.$(".tear").textContent = "Join them again"; this.said.textContent = "One pack, split in two."; this.$(".many").textContent = `${k} here, ${p.length - k} there`; }
   tape() { if (!this.torn) return; this.torn = false; this.root.classList.remove("torn"); sound.slap(1); this.count(); this.$(".tear").textContent = "Tear it in two"; this.said.textContent = "And joined into one."; }
@@ -71,7 +71,7 @@ export class Pack {
   async typing(who, r) { const li = el("li", "them"), i = new Image(400, 400); i.alt = ""; i.src = new URL(WHO[who][1], import.meta.url); const s = el("span", "dots3"); s.append(el("i"), el("i"), el("i")); li.append(i, el("b", "", WHO[who][0]), s); this.add2(li); await nap(620 + Math.random() * 300); li.remove(); return r === this.run; }
   async reply(x, r, n) {
     const about = x.own ? !this.known.has("own") && ["juno", "wait. did you MAKE that"] : !this.known.has(x.id) && ABOUT[x.id]; if (about && (x.own || n % 2 === 1)) { this.known.add(x.own ? "own" : x.id); if (await this.typing(about[0], r)) this.line(...about); return; }
-    const s = STORY[this.story++ % STORY.length], [who, a, b] = s; if (!who) { this.note(a); sound.play(/left/.test(a) ? "crowd_gasp" : "pop", { gain: 0.5 }); return; } if (!(await this.typing(who, r))) return;
+    const s = STORY[this.story++ % STORY.length], [who, a, b] = s; if (!who) { this.note(a); sound.play(/left/.test(a) ? "crowd_gasps" : "pop", { gain: 0.5 }); return; } if (!(await this.typing(who, r))) return;
     if (a[0] === "*") { const o = this.items.find((i) => i.id === a.slice(1)); this.sticker(o, who); } else if (a === "@again") { this.line(who, b); await nap(500); if (r === this.run) { this.sound(x); const last = this.$(".log .you:last-of-type .piece"); if (last) this.act(last, x.act); } } else this.line(who, a);
     if (this.story === STORY.length) { await nap(900); if (r === this.run) this.said.textContent = "Everyone is annoyed. Well done."; }
   }
