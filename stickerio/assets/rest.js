@@ -83,13 +83,13 @@ export class Jar {
   draw() { const p = this.p; this.jar.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotate(${(p.x * 0.05).toFixed(2)}deg)`; for (const o of this.things) o.el.style.transform = `translate(${(o.x - o.r).toFixed(1)}px, ${(o.y - o.r).toFixed(1)}px) rotate(${o.a.toFixed(3)}rad)`; }
 }
 
-/** Eight free extras a week, as bubbles to pop: then an ad for one more, or Plus and they never run out. */
+/** Five free extras a week, as bubbles to pop: then an ad for one more, or Plus and they never run out. */
 export class Week {
   constructor(root) {
     this.root = root; this.tip = root.querySelector(".tip"); this.all = [...root.querySelectorAll(".bubble")]; this.ads = 0; this.pops = 0; this.first = this.tip.textContent; const $ = (q) => root.querySelector(q);
     this.all.forEach((b) => b.addEventListener("click", () => this.pop(b))); this.more = $(".ad"); this.plus = $(".plus"); this.again = $(".monday"); sound.load("pop"); sound.load("sparkle"); sound.load("coin");
     this.more.addEventListener("click", () => this.ad()); this.plus.addEventListener("click", () => { sound.wake(); this.forever = true; root.classList.add("golden"); this.fill(); sound.play("sparkle"); this.tip.textContent = "With Plus they never run out. Go on."; this.show(false, false, true); this.all[0].focus({ preventScroll: true }); });
-    this.again.addEventListener("click", () => { sound.wake(); this.forever = false; this.ads = this.pops = 0; root.classList.remove("golden"); this.fill(); sound.play("rooster_crow", { gain: 0.8 }); this.tip.textContent = "Monday again. Eight new ones."; this.show(false, false, false); this.all[0].focus({ preventScroll: true }); });
+    this.again.addEventListener("click", () => { sound.wake(); this.forever = false; this.ads = this.pops = 0; root.classList.remove("golden"); this.fill(); sound.play("rooster_crow", { gain: 0.8 }); this.tip.textContent = "Monday again. Five new ones."; this.show(false, false, false); this.all[0].focus({ preventScroll: true }); });
   }
   show(ad, plus, again) { this.more.hidden = !ad; this.plus.hidden = !plus; this.again.hidden = !again; }
   fill() { for (const b of this.all) this.blow(b); }
@@ -98,7 +98,7 @@ export class Week {
     if (b.classList.contains("popped")) return; sound.wake(); b.classList.add("popped"); b.setAttribute("aria-pressed", "true"); sound.play("pop", { rate: 0.85 + (this.pops++ % 8) * 0.07, gain: 1.25 }); if (!still()) b.animate([{ transform: "scale(1.22)" }, { transform: "scale(.9)", offset: 0.45 }, { transform: "none" }], { duration: 190 });
     if (this.forever) { setTimeout(() => { if (this.forever) this.blow(b); }, 650); return; }
     const left = this.all.filter((x) => !x.classList.contains("popped")).length; if (left) { this.tip.textContent = `${b.dataset.what}. ${left} left this week.`; return; }
-    const more = this.ads < 5; this.tip.textContent = more ? this.ads ? "Gone again." : "All eight gone, and it's only Monday." : "That was all of them, until next week."; if (!this.ads) sound.play("womp", { at: 0.25, gain: 0.8 }); this.show(more, true, true);
+    const more = this.ads < 5; this.tip.textContent = more ? this.ads ? "Gone again." : "All five gone, and it's only Monday." : "That was all of them, until next week."; if (!this.ads) sound.play("womp", { at: 0.25, gain: 0.8 }); this.show(more, true, true);
   }
   async ad() {
     if (this.watching) return; this.watching = true; this.ads++; sound.wake(); this.more.disabled = true; this.tip.textContent = "Imagine an ad here."; await nap(still() ? 500 : 1300); this.more.disabled = false; this.watching = false; if (this.forever) return;
